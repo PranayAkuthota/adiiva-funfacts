@@ -1,0 +1,54 @@
+{
+  "topic": "Godzilla",
+  "status": "ok",
+  "reason": null,
+  "senses": [
+    {
+      "title": "Godzilla",
+      "url": "https://en.wikipedia.org/wiki/Godzilla",
+      "fiction": true,
+      "living_person": false
+    }
+  ],
+  "models": {
+    "generator": "gemini-2.5-flash-lite",
+    "verifier": "openai/gpt-oss-20b",
+    "verifiers_used": [
+      "openai/gpt-oss-20b"
+    ],
+    "independent_verifier": true
+  },
+  "grounding_note": null,
+  "kept": 0,
+  "rejected": 14,
+  "total_cost_usd": 0.00127267,
+  "cost_per_1000_kept_usd": null,
+  "unknown_usage_calls": 0,
+  "duration_ms": 8198.7,
+  "calls": [
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2144,
+      "completion_tokens": 562,
+      "latency_ms": 5553.5,
+      "cost_usd": 0.00043920000000000005,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 1775,
+      "completion_tokens": 1477,
+      "latency_ms": 1856.5,
+      "cost_usd": 0.00083347,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    }
+  ]
+}
