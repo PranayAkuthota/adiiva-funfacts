@@ -3,21 +3,26 @@
 #bar{position:sticky;top:0;background:Canvas;border-bottom:1px solid gray;padding:8px 0}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 input,select,button{font:inherit;padding:6px;margin:2px}article{border:1px solid #8886;border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
-.ok{color:green}.no{color:#c33}pre{white-space:pre-wrap}</style>
-<div id="bar">Telemetry…</div><input id="token" type="password" placeholder="Admin token (if set)">
+.ok{color:green}.no{color:#c33}pre{white-space:pre-wrap}
+summary{cursor:pointer;font-size:.9em}#bar{z-index:1}
+article.kept{border-left:4px solid #198356}article.rejected{border-left:4px solid #c33}
+article.rank_excluded{border-left:4px solid #bc821d}</style>
+<div id="bar">Telemetry…</div><details><summary>Optional admin access</summary>
+<input id="token" type="password" placeholder="Admin token (if set)"></details>
 <main><section><h2>Generate</h2><input id="gt" placeholder="Topic"><button id="gb">Generate</button><div id="gout"></div></section>
-<section><h2>Reader simulator</h2><input id="topic" placeholder="Topic, typos welcome"><input id="reader_id" value="demo-reader">
+<section><h2>Reader simulator</h2><input id="topic" placeholder="Topic, typos welcome"><label>Reader <input id="reader_id"></label>
+<button id="new_reader">New reader</button>
 <select id="age_band"><option>all<option>6-8<option>9-12</select><select id="safety_tier"><option>strict<option>standard</select>
-<input id="sense" placeholder="Sense (optional)"><button id="fb">Fetch</button><p id="status"></p><div id="fout"></div></section></main>
+<input id="sense" placeholder="Sense (optional)"><button id="fb">Fetch</button><p id="status" role="status"></p><div id="fout"></div></section></main>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;parent?.append(e);return e};
 async function api(url,body){
   const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':$('token').value},body:JSON.stringify(body)});
-  const j=await r.json(); if(!r.ok) throw Error(JSON.stringify(j.detail)); return j}
+  const j=await r.json(); if(!r.ok) throw Error(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail)); return j}
 async function telemetry(last){
-  const m=await api('/metrics');
-  $('bar').textContent=`Facts: ${m.live} · Pulled: ${m.pulled} · Last fetch: ${last??'–'} ms · p99: ${m.p99_ms??'–'} ms · Last cost/1k kept: ${m.last_cost_per_1000_kept_usd==null?'–':'$'+m.last_cost_per_1000_kept_usd}`}
+  const m=await api('/metrics').catch(()=>null); if(!m)return;
+  $('bar').textContent=`Facts: ${m.live} · Pulled: ${m.pulled} · Last handler: ${last??'–'} ms · Server p99: ${m.p99_ms??'–'} ms · Last cost/1k kept: ${m.last_cost_per_1000_kept_usd==null?'–':'$'+m.last_cost_per_1000_kept_usd}`}
 function card(f,parent){
   const a=el('article','',parent); el('p',f.fact,a); el('small',[f.sense,f.fun_score&&'fun '+f.fun_score,f.age_band,f.safety_tier].filter(Boolean).join(' · '),a);
   if(f.checks){const d=el('div','',a);for(const[k,v]of Object.entries(f.checks))el('span',`${v===true?'✓':v===false?'✗':'–'} ${k}  `,d,v===true?'ok':v===false?'no':'');
@@ -26,18 +31,79 @@ function card(f,parent){
     for(const why of f.rejection_reasons||[])el('div',why,a,'no')}
   return a}
 const fail=(e,where)=>el('p',e.message,where,'no');
-$('gb').onclick=async()=>{const out=$('gout');out.textContent='Running…';$('gb').disabled=true;
-  try{const r=await api('/generate',{topic:$('gt').value});out.textContent='';
-    el('p',`${r.status}: kept ${r.kept}, rejected ${r.rejected}, cost $${r.total_cost_usd.toFixed(6)}. ${r.reason||''} Duplicates refused: ${r.ingest.filter(i=>!i.inserted).length}`,out);
-    r.facts.forEach(f=>card(f,out));telemetry()}catch(e){out.textContent='';fail(e,out)}$('gb').disabled=false};
-$('fb').onclick=async()=>{const q=new URLSearchParams();for(const k of['topic','reader_id','age_band','safety_tier','sense'])if($(k).value)q.set(k,$(k).value);
-  try{const r=await api('/fetch?'+q);$('status').textContent=`${r.status} · ${r.server_latency_ms} ms ${r.senses.length?'· Senses: '+r.senses.join(', '):''}`;
-    const batch=document.createElement("div");
-    for(const f of r.facts){const a=card(f,batch);
-      el('button','Audit',a).onclick=async()=>el('pre',JSON.stringify(await api(`/facts/${f.fact_id}/audit`),null,2),a);
-      el('button','Pull (Takedown)',a).onclick=async()=>{const i=el('input','',a);i.placeholder='Reason';
-        el('button','Confirm pull',a).onclick=async()=>{try{await api(`/facts/${f.fact_id}/pull`,{reason:i.value});el('p','Pulled',a,'no');telemetry()}catch(e){fail(e,a)}}}}
+const reader=$('reader_id');
+function resetReader(id){
+  reader.value=id || (crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-'));
+  sessionStorage.setItem('adiiva-reader',reader.value);
+  $('fout').replaceChildren();
+  $('status').textContent='';
+}
+resetReader(sessionStorage.getItem('adiiva-reader'));
+$('new_reader').onclick=()=>resetReader();
+reader.onchange=()=>resetReader(reader.value.trim());
+$('topic').oninput=()=>{ $('fout').replaceChildren(); $('status').textContent='' };
+
+$('gb').onclick=async()=>{
+  const out=$('gout');
+  out.textContent='Running…';
+  $('gb').disabled=true;
+  try{
+    const r=await api('/generate',{topic:$('gt').value});
+    out.replaceChildren();
+    el('p',r.status+' · $'+r.total_cost_usd.toFixed(6)+' · Newly added '+r.ingest.filter(i=>i.inserted).length+' '+(r.reason||''),out);
+    for(const [status,label] of [['kept','Kept'],['rank_excluded','Verified outside top ten'],['rejected','Rejected']]){
+      const rows=r.facts.filter(f=>f.status===status);
+      if(!rows.length && status==='rank_excluded')continue;
+      el('h3',label+' ('+rows.length+')',out);
+      for(const f of rows)card(f,out).className=status;
+    }
+    telemetry();
+  }catch(e){out.replaceChildren();fail(e,out)}
+  finally{$('gb').disabled=false}
+};
+
+function readerCard(f,batch){
+  const a=card(f,batch);
+  const path='/facts/'+encodeURIComponent(f.fact_id);
+  el('button','Audit',a).onclick=async()=>{
+    try{el('pre',JSON.stringify(await api(path+'/audit'),null,2),a)}
+    catch(e){fail(e,a)}
+  };
+  const pull=el('button','Pull (Takedown)',a);
+  pull.onclick=()=>{
+    pull.disabled=true;
+    const reason=el('input','',a);
+    reason.placeholder='Reason';
+    const confirm=el('button','Confirm pull',a);
+    confirm.onclick=async()=>{
+      confirm.disabled=true;
+      try{
+        await api(path+'/pull',{reason:reason.value});
+        a.remove();
+        $('status').textContent='Fact pulled.';
+        telemetry();
+      }catch(e){confirm.disabled=false;fail(e,a)}
+    };
+  };
+}
+
+$('fb').onclick=async()=>{
+  const fields=['topic','reader_id','age_band','safety_tier','sense'];
+  const controls=[...fields,'fb','new_reader'].map($);
+  const q=new URLSearchParams();
+  for(const k of fields)if($(k).value)q.set(k,$(k).value);
+  controls.forEach(e=>e.disabled=true);
+  $('status').textContent='Fetching…';
+  $('fout').replaceChildren();
+  try{
+    const r=await api('/fetch?'+q);
+    $('status').textContent=[r.status,r.note,r.server_latency_ms+' ms',...r.senses].filter(Boolean).join(' · ');
+    const batch=document.createElement('div');
+    for(const f of r.facts)readerCard(f,batch);
     $('fout').prepend(batch);
-    telemetry(r.server_latency_ms)}catch(e){fail(e,$('fout'))}};
+    telemetry(r.server_latency_ms);
+  }catch(e){$('status').textContent='';fail(e,$('fout'))}
+  finally{controls.forEach(e=>e.disabled=false)}
+};
 telemetry();
 </script></html>

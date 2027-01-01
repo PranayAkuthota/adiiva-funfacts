@@ -32,6 +32,10 @@ def _clean(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", text))
 
 
+def fact_id(text: str) -> str:
+    return hashlib.sha256(_clean(text).encode()).hexdigest()[:16]
+
+
 def forms(text: str) -> set[str]:
     """Every plausible singular/plural/alias spelling of a topic."""
     t = _clean(text)
@@ -64,6 +68,7 @@ class Catalogue:
         self.live: dict[str, dict] = {}
         self.index: dict[str, set[str]] = {}
         self.vectors: dict[str, tuple] = {}     # includes pulled facts, so they cannot return
+        self.quarantine: set[str] = set()
         self.seen: dict[str, set[str]] = {}
         for fid, data, status in self.db.execute("SELECT id, data, status FROM facts"):
             self._cache(fid, json.loads(data), status == "live")
@@ -77,14 +82,47 @@ class Catalogue:
             for key in forms(row["topic"]) | forms(row.get("sense") or ""):
                 self.index.setdefault(key, set()).add(fid)
 
+    def blocked(self, text: str) -> bool:
+        if not self.quarantine:
+            return False
+        raw = hashlib.sha256(text.encode()).hexdigest()
+        canonical = hashlib.sha256(_clean(text).encode()).hexdigest()
+        return not self.quarantine.isdisjoint((text, raw, raw[:16], canonical, canonical[:16]))
+
+    def reconcile_seeds(self, rows: list[dict], blocked: set[str]) -> int:
+        """Refresh matching seed data without resetting reader history or tombstones."""
+        with self.lock:
+            self.quarantine = blocked
+            for fid, row in list(self.live.items()):
+                if self.blocked(row["fact"]):
+                    self.pull_fact(fid, "Automated audit quarantine")
+            inserted = 0
+            for row in rows:
+                fid = fact_id(row["fact"])
+                old = self.live.get(fid)
+                if not old or old["fact"] != row["fact"]:
+                    inserted += self.ingest(row)["inserted"]
+                elif old != row:
+                    with self.db:
+                        self.db.execute("UPDATE facts SET data=? WHERE id=?", (json.dumps(row), fid))
+                        self.db.execute("UPDATE fts SET topic=? WHERE id=?", (row["topic"], fid))
+                    for key in forms(old["topic"]) | forms(old.get("sense") or ""):
+                        self.index[key].discard(fid)
+                    self._cache(fid, row, True)
+            return inserted
+
     def ingest(self, row: dict) -> dict:
         if row.get("status") != "kept":
             return {"inserted": False, "reason": "not a kept fact"}
-        fid = hashlib.sha256(_clean(row["fact"]).encode()).hexdigest()[:16]
+        fid = fact_id(row["fact"])
         with self.lock:
+            if self.blocked(row["fact"]):
+                return {"inserted": False, "reason": "audit quarantine", "fact_id": fid}
+            if fid in self.vectors:
+                return {"inserted": False, "fact_id": fid, "reason": "repeats a stored fact"}
             vec, nums = _vector(row["fact"]), numbers_in(row["fact"])
             for other, (v, n) in self.vectors.items():
-                if other == fid or (n == nums and _similarity(vec, v) >= DUPLICATE_AT):
+                if n == nums and _similarity(vec, v) >= DUPLICATE_AT:
                     return {"inserted": False, "fact_id": other, "reason": "repeats a stored fact"}
             with self.db:
                 self.db.execute("INSERT INTO facts(id, data) VALUES(?, ?)", (fid, json.dumps(row)))
@@ -93,7 +131,17 @@ class Catalogue:
         return {"inserted": True, "fact_id": fid}
 
     def match(self, topic: str) -> set[str]:
-        for key in forms(topic):
+        qualifier = re.search(r"\(([^()]+)\)\s*$", topic)
+        ids = self._match_base(topic)
+        if not qualifier:
+            return ids
+        requested = qualifier[1].strip().casefold()
+        return {i for i in ids if requested in
+                {part.strip().casefold() for part in re.findall(r"\(([^()]+)\)", self.live[i].get("sense") or "")}
+                or requested == (self.live[i].get("sense") or "").casefold()}
+
+    def _match_base(self, topic: str) -> set[str]:
+        for key in [_clean(topic), *sorted(forms(topic))]:
             if self.index.get(key):
                 return set(self.index[key])
         q = _clean(topic)
@@ -111,10 +159,10 @@ class Catalogue:
     def related(self, topic: str) -> list[str]:
         words = _clean(topic).split()
         if not words:
-            return list(self.live)
-        query = " OR ".join(f'"{w}"' for w in words)
+            return []
+        query = " AND ".join(f'"{w}"' for w in words)
         hits = [r[0] for r in self.db.execute("SELECT id FROM fts WHERE fts MATCH ? LIMIT 20", (query,))]
-        return [i for i in hits if i in self.live] or list(self.live)
+        return [i for i in hits if i in self.live]
 
     def fetch(self, topic: str, reader_id: str, age_band: str = "all", safety_tier: str = "strict",
               limit: int = 3, sense: str | None = None) -> dict:
@@ -123,11 +171,14 @@ class Catalogue:
             ids = self.match(topic)
             cold = not ids
             if cold:
-                ids = self.related(topic)
+                ids = [] if sense or re.search(r"\([^()]+\)\s*$", topic) else self.related(topic)
+                if not ids:
+                    return {"status": "generating", "facts": [], "senses": [],
+                            "note": "No related facts are available yet."}
             senses = [] if cold else sorted({self.live[i]["sense"] for i in ids if self.live[i].get("sense")})
             if sense and not cold:
                 ids = {i for i in ids if sense.lower() in (self.live[i].get("sense") or "").lower()}
-            history = self.seen.setdefault(reader, set())
+            history = self.seen.get(reader, set())
             picked = sorted(
                 (i for i in ids if i not in history
                  and age_band in ("all", self.live[i]["age_band"])
@@ -137,23 +188,27 @@ class Catalogue:
                 with self.db:
                     self.db.executemany("INSERT OR IGNORE INTO seen VALUES(?, ?)",
                                         [(reader, i) for i in picked])
-                history.update(picked)
+                self.seen.setdefault(reader, history).update(picked)
             keys = ("topic", "sense", "fact", "fun_score", "age_band", "safety_tier", "fiction")
-            return {"status": "generating" if cold else "ok" if picked else "exhausted",
+            return {**({"note": "Related search results while this topic is pending."} if cold else {}),
+                    "status": "generating" if cold else "ok" if picked else "exhausted",
                     "senses": senses if len(senses) > 1 else [],
                     "facts": [{"fact_id": i, **{k: self.live[i].get(k) for k in keys}} for i in picked]}
 
-    def pull_fact(self, fact_id: str, reason: str) -> bool:
+    def pull_fact(self, fact_id: str, reason: str) -> bool | None:
+        """True on first removal, False if already pulled, None for unknown IDs."""
         with self.lock, self.db:
+            if fact_id not in self.live:
+                return False if fact_id in self.vectors else None
             at = datetime.now(timezone.utc).isoformat()
             done = self.db.execute(
                 "UPDATE facts SET status='pulled', pulled_reason=?, pulled_at=? WHERE id=?",
                 (reason, at, fact_id)).rowcount
             if done:
                 self.db.execute("INSERT INTO takedowns VALUES(?, ?, ?)", (fact_id, reason, at))
-                self.live.pop(fact_id, None)
-                for ids in self.index.values():
-                    ids.discard(fact_id)
+                row = self.live.pop(fact_id)
+                for key in forms(row["topic"]) | forms(row.get("sense") or ""):
+                    self.index[key].discard(fact_id)
             return bool(done)
 
     def audit(self, fact_id: str) -> dict | None:

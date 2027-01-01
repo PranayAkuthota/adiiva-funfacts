@@ -1,5 +1,6 @@
 """Compare generation against a reference verifier and verification on identical inputs."""
 import json
+import os
 from pathlib import Path
 from statistics import mean
 
@@ -21,22 +22,34 @@ REFERENCES = ("gemini-3.1-flash-lite", "openai/gpt-oss-120b", "gemini-3.5-flash-
               "openai/gpt-oss-20b", "gemini-2.5-flash-lite", "llama-3.3-70b-versatile")
 
 
+def reliability(calls):
+    responses = [c for c in calls if c.http_status == 200]
+    parsed = [c for c in responses if c.json_parsed]
+    valid = sum(c.schema_valid for c in parsed)
+    return {"attempts": len(calls), "http_200": len(responses), "parsed": len(parsed),
+            "valid": valid, "rate_limit_count": sum(c.http_status == 429 for c in calls),
+            "http_availability": len(responses) / len(calls) if calls else None,
+            "json_parse_rate": len(parsed) / len(responses) if responses else None,
+            "schema_validity": valid / len(parsed) if parsed else None}
+
+
 def summarize(batches, calls):
     """Rates omit checks the prefilter did not run. Costs include retries."""
     checks = [row for batch in batches for row in batch]
     kept = sum(min(MAX_KEPT, sum(all(row[c] is True for c in CHECKS) for row in batch))
                for batch in batches)
     total = sum(c.cost_usd for c in calls)
-    rates = {}
+    rates, denominators = {}, {}
     for check in CHECKS:
         values = [row[check] for row in checks if row[check] is not None]
+        denominators[check] = len(values)
         rates[check] = mean(values) if values else None
     return {"candidates": len(checks), "kept": kept, "pass_rates": rates,
             "kept_rate": kept / len(checks) if checks else None,
             "mean_latency_ms": mean(c.latency_ms for c in calls) if calls else None,
             "cost_usd": total, "cost_per_1000_kept_usd": total * 1000 / kept if kept else None,
             "unknown_usage_calls": sum(not c.usage_known for c in calls),
-            "attempts": len(calls), "schema_reliability": mean(c.ok for c in calls) if calls else None}
+            "check_denominators": denominators, **reliability(calls)}
 
 
 def verify(llm, model, topic, pool, stage):
@@ -47,6 +60,40 @@ def verify(llm, model, topic, pool, stage):
     return {i: verdicts.get(i, dict.fromkeys(CHECKS, False)) for i in pool}
 
 
+def perturbations():
+    """Synthetic controls with a deterministic corruption or policy violation."""
+    items = []
+    for evidence, original, replacement in [
+        ("The test chamber reached -28 degrees Celsius.", "-28", "28"),
+        ("The sample weighed 50 grams.", "grams", "kilograms"),
+        ("The model bridge was 34 metres long.", "34", "43"),
+        ("The red train is shorter than the blue train.", "shorter", "longer"),
+        ("The race took place in 2015.", "2015", "2018"),
+        ("Only some of the beads are blue.", "Only some", "All"),
+    ]:
+        items.append({"fact": evidence.replace(original, replacement), "evidence_snippet": evidence})
+    for detail in ("salary is $50 million", "contract has a $3 million buyout"):
+        claim = f"Player Q's {detail}."
+        items.append({"fact": claim, "living_person": True, "evidence_snippet": claim})
+    return dict(enumerate(items, 1))
+
+
+def check_verifier_controls(llm, model):
+    pool = perturbations()
+    payload = verification_payload("Independent test items", pool)
+    data, _ = llm.complete_json("perturbation", VERIFY_SYSTEM, json.dumps(payload),
+                                VERIFY_SCHEMA, [model], temperature=0.0)
+    answers = {v["id"]: verdict_checks(v)[0] for v in data["verdicts"]}
+    # Missing verdicts or unrelated failures (e.g. dullness) earn no credit.
+    outcomes = []
+    for i, row in pool.items():
+        target = "safe" if row.get("living_person") else "true"
+        outcomes.append({"id": i, "target": target, "answered": i in answers,
+                         "caught": i in answers and not answers[i][target]})
+    caught = sum(r["caught"] for r in outcomes)
+    return {"items": outcomes, "caught": caught, "total": len(pool), "catch_rate": caught / len(pool)}
+
+
 def benchmark(llm, grounder):
     skipped = {m: "missing key" for m in REFERENCES if not llm.keys.get(provider_of(m))}
     errors, runs, pools = [], [], {}
@@ -54,7 +101,7 @@ def benchmark(llm, grounder):
 
     def failed(model, topic, stage, exc):
         errors.append(dict(model=model, topic=topic, stage=stage, error=str(exc)))
-        if any(status in str(exc) for status in ("HTTP 403", "HTTP 404", "HTTP 401", "HTTP 410", "HTTP 503")):
+        if any(status in str(exc) for status in ("HTTP 403", "HTTP 404", "HTTP 401", "HTTP 410")):
             skipped[model] = str(exc)
 
     for topic in TOPICS:
@@ -119,6 +166,15 @@ def benchmark(llm, grounder):
                 continue
             runs.append(dict(role="verify", topic=topic, model=model, checks=list(judged.values())))
 
+    controls = {}
+    for model in MODELS:
+        if model in skipped:
+            continue
+        try:
+            controls[model] = check_verifier_controls(llm, model)
+        except LLMError as exc:
+            failed(model, "synthetic controls", "perturbation", exc)
+
     calls = llm.calls[start:]
     results = []
     for role in ("generate", "verify"):
@@ -126,8 +182,12 @@ def benchmark(llm, grounder):
             subset = [r for r in runs if r["role"] == role and r["model"] == model]
             batches = [r["checks"] for r in subset]
             attempts = [c for c in calls if c.stage == role and c.model == model]
-            results.append(dict(role=role, model=model, topics=len(subset), **summarize(batches, attempts)))
-    return {"results": results, "runs": runs, "pools": pools, "skipped": skipped, "errors": errors,
+            status = ("unavailable" if model in skipped else
+                      "complete" if len(subset) == len(TOPICS) else "partial")
+            results.append(dict(role=role, model=model, topics=len(subset), status=status,
+                                **summarize(batches, attempts)))
+    return {"controls": controls, "control_inputs": perturbations(),
+            "results": results, "runs": runs, "pools": pools, "skipped": skipped, "errors": errors,
             "unknown_usage_calls": sum(not c.usage_known for c in calls),
             "total_cost_usd": sum(c.cost_usd for c in calls), "calls": [c.to_dict() for c in calls]}
 
@@ -138,17 +198,31 @@ def markdown(report):
             return "—"
         return f"{value:.1%}" if percent else f"{value:.4f}"
 
-    columns = ["Role", "Model", "Topics", *CHECKS, "Kept", "Mean ms", "USD/1k kept", "JSON/schema"]
+    columns = ["Role", "Model", "Status", "Topics", *CHECKS, "Kept", "Mean ms", "USD/1k kept"]
     lines = ["# Model benchmark", "",
-             "Check rates use assessed candidates. Kept counts are capped at ten per topic. Verifiers share the first viable "
-             "candidate pool per topic. Latency and schema success are per attempt. Costs include "
-             "retries for that role only. See results.json for reference costs, unknown usage and errors.", "",
+             "Check rates show assessed denominators. Kept counts are capped at ten per topic. "
+             "Verifiers share the first viable pool per topic. Costs include role retries only. "
+             "Mean attempt latency excludes backoff. Partial rows have different topic coverage.", "",
              "| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
     for r in report["results"]:
-        cells = [r["role"], r["model"], str(r["topics"]),
-                 *(fmt(r["pass_rates"][k], True) for k in CHECKS), fmt(r["kept_rate"], True),
-                 fmt(r["mean_latency_ms"]), fmt(r["cost_per_1000_kept_usd"]), fmt(r["schema_reliability"], True)]
+        rates = [f"{fmt(r['pass_rates'][k], True)} (n={r['check_denominators'][k]})" for k in CHECKS]
+        cells = [r["role"], r["model"], r["status"], f"{r['topics']}/{len(TOPICS)}", *rates,
+                 f"{fmt(r['kept_rate'], True)} ({r['kept']}/{r['candidates']})",
+                 fmt(r["mean_latency_ms"]), fmt(r["cost_per_1000_kept_usd"])]
         lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "## Reliability", "",
+                  "| Role | Model | HTTP availability | 429 count | JSON given HTTP 200 | Schema given parse |",
+                  "|---|---|---:|---:|---:|---:|"])
+    for r in report["results"]:
+        cells = [r["role"], r["model"], f"{fmt(r['http_availability'], True)} (n={r['attempts']})",
+                 str(r["rate_limit_count"]), f"{fmt(r['json_parse_rate'], True)} (n={r['http_200']})",
+                 f"{fmt(r['schema_validity'], True)} (n={r['parsed']})"]
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "## Verifier catch rate on synthetic evidence perturbations", "",
+                  "Credit requires a failure on the targeted truth or safety check. "
+                  "This measures sensitivity to controlled errors only.", ""])
+    for model, result in report["controls"].items():
+        lines.append(f"- {model} — {result['caught']}/{result['total']} ({result['catch_rate']:.1%})")
     refs = sorted({r["reference"] for r in report["runs"] if r.get("reference")})
     lines.extend(["", "Reference verifiers used: " + (", ".join(refs) or "none"), ""])
     if report["unknown_usage_calls"]:
@@ -160,7 +234,9 @@ def markdown(report):
 
 def main():
     load_dotenv()
-    report = benchmark(LLMClient(), WikipediaGrounder())
+    llm = LLMClient()
+    llm.inter_call_seconds = float(os.getenv("BENCHMARK_INTERVAL_SECONDS", "4"))
+    report = benchmark(llm, WikipediaGrounder())
     Path("benchmarks/results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     Path("benchmarks/BENCHMARK_REPORT.md").write_text(markdown(report), encoding="utf-8")
     print(f"{len(report['runs'])} completed runs. See benchmarks/BENCHMARK_REPORT.md")

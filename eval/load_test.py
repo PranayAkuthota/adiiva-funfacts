@@ -51,7 +51,7 @@ def local_server():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         url = f"http://127.0.0.1:{port}"
-        env = {**os.environ, "DB_PATH": str(path), "MAX_COLD_PER_HOUR": "0"}
+        env = {**os.environ, "DB_PATH": str(path), "MAX_COLD_PER_HOUR": "0", "SEED_DIR": str(Path(tmp) / "empty")}
         process = subprocess.Popen([sys.executable, "-m", "uvicorn", "api.main:app",
                                     "--host", "127.0.0.1", "--port", str(port),
                                     "--no-access-log", "--log-level", "warning"], env=env)
@@ -95,16 +95,38 @@ def percentiles(samples):
             for p in (50, 95, 99)}
 
 
+def validate_batch(params, facts, seen):
+    expected = ALIASES.get(params["topic"], params["topic"])
+    if expected == "octupus":
+        expected = "octopus"
+    ids = set()
+    for fact in facts:
+        if fact["topic"].casefold() != expected.casefold():
+            return "wrong_topic"
+        if params.get("age_band", "all") != "all" and fact["age_band"] != params["age_band"]:
+            return "wrong_age_band"
+        if fact["safety_tier"] not in ("strict", "standard") or (
+                params.get("safety_tier", "strict") == "strict" and fact["safety_tier"] != "strict"):
+            return "wrong_safety_tier"
+        if fact["fact_id"] in seen or fact["fact_id"] in ids:
+            return "repeated_fact"
+        ids.add(fact["fact_id"])
+    seen.update(ids)
+    return "ok"
+
+
 async def measure(url, concurrency, requests):
     work = iter(range(requests))
-    server, client_ms, outcomes = [], [], Counter()
+    server, handler, client_ms, outcomes = [], [], [], Counter()
+    seen = {}
     limits = httpx.Limits(max_connections=concurrency, max_keepalive_connections=concurrency)
     async with httpx.AsyncClient(base_url=url, limits=limits, timeout=15) as client:
         async def worker():
             for i in work:
+                params = query(i)
                 begin = time.perf_counter()
                 try:
-                    response = await client.get("/fetch", params=query(i))
+                    response = await client.get("/fetch", params=params)
                     latency = (time.perf_counter() - begin) * 1000
                     response.raise_for_status()
                     body = response.json()
@@ -112,7 +134,13 @@ async def measure(url, concurrency, requests):
                     if status != "ok" or not body["facts"]:
                         outcomes[status if status != "ok" else "empty"] += 1
                         continue
-                    server.append(float(response.headers["X-Server-Latency-Ms"]))
+                    status = validate_batch(params, body["facts"], seen.setdefault(params["reader_id"], set()))
+                    if status != "ok":
+                        outcomes[status] += 1
+                        continue
+                    total = float(response.headers["X-Server-Total-Ms"])
+                    handler.append(float(response.headers["X-Server-Latency-Ms"]))
+                    server.append(total)
                     client_ms.append(latency)
                     outcomes["ok"] += 1
                 except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
@@ -125,7 +153,7 @@ async def measure(url, concurrency, requests):
     return {"requests": requests, "concurrency": concurrency, "elapsed_s": elapsed,
             "outcomes": dict(outcomes), "successful": len(server),
             "throughput_rps": len(server) / elapsed, "attempted_rps": requests / elapsed,
-            "server_ms": latency, "client_ms": percentiles(client_ms),
+            "server_total_ms": latency, "handler_ms": percentiles(handler), "client_ms": percentiles(client_ms),
             "server_p99_under_50ms": len(server) == requests and latency["p99"] < 50}
 
 

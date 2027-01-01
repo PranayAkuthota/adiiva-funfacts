@@ -1,18 +1,25 @@
 """HTTP surface: generate, fetch, audit, takedown."""
-import logging, os, threading, time
+import asyncio
+import logging
+import os
+import threading
+import time
 from collections import deque
+from concurrent.futures import Future
 from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import MutableHeaders
 
 from catalogue.seed import seed
-from catalogue.store import Catalogue, forms
+from catalogue.store import Catalogue
 from pipeline.input_gate import check_topic
-from pipeline.run import run_topic
+from pipeline.run import run_topic, slugify
 
 load_dotenv()
 log = logging.getLogger("api")
@@ -33,47 +40,107 @@ def admin(x_admin_token: str = Header("")) -> None:
         raise HTTPException(401, "admin token required")
 
 
-def create_app(cat: Catalogue | None = None, runner=run_topic) -> FastAPI:
+class FetchTiming:
+    """Measure ASGI entry through response start, including worker queueing."""
+    def __init__(self, app, samples):
+        self.app = app
+        self.samples = samples
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["path"] != "/fetch":
+            return await self.app(scope, receive, send)
+        start = time.perf_counter()
+
+        async def timed(message):
+            if message["type"] == "http.response.start":
+                total = round((time.perf_counter() - start) * 1000, 3)
+                headers = MutableHeaders(scope=message)
+                headers["X-Server-Total-Ms"] = str(total)
+                headers["Cache-Control"] = "no-store"
+                if "X-Server-Latency-Ms" in headers:
+                    self.samples.append(total)
+            await send(message)
+
+        await self.app(scope, receive, timed)
+
+
+def create_app(cat: Catalogue | None = None, runner=None, *, seed_dir=Path("outputs")) -> FastAPI:
     cat = cat or Catalogue(os.getenv("DB_PATH", "catalogue.db"))
-    seed(cat)
+    if seed_dir is not None:
+        seed(cat, seed_dir)
+    runtime = Path(os.getenv("RUNTIME_OUT_DIR", "/tmp/adiiva_runtime")).resolve()
+    for path in (Path("outputs"), seed_dir, UI.parents[1] / "outputs"):
+        if path and runtime.is_relative_to(path.resolve()):
+            raise ValueError("RUNTIME_OUT_DIR must be separate from seed files")
+
     app = FastAPI(title="ADIIVA fun facts")
     latencies: deque = deque(maxlen=1000)
-    started: deque = deque()          # cold-topic generations in the last hour
-    tried: dict[str, float] = {}
-    guard = threading.Lock()
+    app.add_middleware(FetchTiming, samples=latencies)
     state = {"last_cost_per_1000_kept_usd": None}
+    # Admission is shared by direct and cold requests, scoped to the single worker.
+    guard = threading.Lock()
+    flights: dict[str, Future] = {}
+    clients = deque()
+    daily = deque()
+    cold_topics = {}
+    per_minute = int(os.getenv("MAX_GENERATE_PER_MINUTE", "5"))
+    daily_limit = int(os.getenv("MAX_GENERATE_PER_DAY", "100"))
+    concurrency = int(os.getenv("MAX_CONCURRENT_GENERATIONS", "2"))
+    cold_limit = int(os.getenv("MAX_COLD_PER_HOUR", "20"))
 
-    def generate_and_ingest(topic: str) -> dict:
-        result = runner(topic)
-        result["ingest"] = [cat.ingest(r) for r in result["facts"] if r["status"] == "kept"]
-        state["last_cost_per_1000_kept_usd"] = result.get("cost_per_1000_kept_usd")
-        return result
-
-    def background(topic: str) -> None:
-        try:
-            generate_and_ingest(topic)
-        except Exception:
-            log.exception("background generation failed")
-
-    def may_generate(topic: str) -> bool:
-        """Anonymous fetches spend money: one try per topic per hour, capped overall."""
-        key, now = min(forms(topic), default=""), time.time()
+    def reserve(topic, client=None):
+        key = slugify(topic)
+        now = time.monotonic()
         with guard:
-            while started and now - started[0] > 3600:
-                started.popleft()
-            if now - tried.get(key, 0) < 3600 or len(started) >= int(os.getenv("MAX_COLD_PER_HOUR", "20")):
-                return False
-            tried[key] = now
-            started.append(now)
-            return True
+            while clients and now - clients[0][0] >= 60:
+                clients.popleft()
+            while daily and now - daily[0] >= 86400:
+                daily.popleft()
+            if client is not None:
+                if sum(host == client for _, host in clients) >= per_minute:
+                    raise HTTPException(429, "Client generation limit reached")
+                clients.append((now, client))
+            if key in flights:
+                return flights[key], False
+            if len(daily) >= daily_limit or len(flights) >= concurrency:
+                raise HTTPException(429, "Generation capacity reached")
+            if client is None:
+                for expired in [k for k, t in cold_topics.items() if now - t >= 3600]:
+                    del cold_topics[expired]
+                if key in cold_topics or len(cold_topics) >= cold_limit:
+                    raise HTTPException(429, "Cold topic cooldown")
+                cold_topics[key] = now
+            daily.append(now)
+            flights[key] = Future()
+            return flights[key], True
+
+    def generate_and_ingest(topic, future):
+        try:
+            result = runner(topic) if runner else run_topic(topic, out_dir=runtime)
+            if result.get("status") != "error":
+                result["ingest"] = [cat.ingest(r) for r in result["facts"] if r["status"] == "kept"]
+                state["last_cost_per_1000_kept_usd"] = result.get("cost_per_1000_kept_usd")
+            future.set_result(result)
+        except Exception:
+            log.exception("generation failed")
+            future.set_result({"status": "error", "reason": "Generation failed"})
+        finally:
+            with guard:
+                flights.pop(slugify(topic), None)
 
     @app.get("/")
     def home():
         return FileResponse(UI)
 
     @app.post("/generate", dependencies=[Depends(admin)])
-    def generate(request: GenerateRequest) -> dict:
-        return generate_and_ingest(request.topic)
+    async def generate(request: GenerateRequest, http: Request) -> dict:
+        future, owner = reserve(request.topic, http.client.host if http.client else "unknown")
+        if owner:
+            await run_in_threadpool(generate_and_ingest, request.topic, future)
+        result = await asyncio.shield(asyncio.wrap_future(future))
+        if result.get("status") == "error":
+            raise HTTPException(502, result.get("reason") or "Generation failed")
+        return result
 
     @app.get("/fetch")
     def fetch(response: Response, tasks: BackgroundTasks,
@@ -88,12 +155,14 @@ def create_app(cat: Catalogue | None = None, runner=run_topic) -> FastAPI:
         else:
             result = cat.fetch(topic, reader_id, age_band, safety_tier, limit, sense)
             if result["status"] == "generating":
-                if may_generate(topic):
-                    tasks.add_task(background, topic)
+                try:
+                    future, owner = reserve(topic)
+                except HTTPException:
+                    result.update(status="unavailable", note="Generation is on cooldown. Try again later.")
                 else:
-                    result["status"] = "unavailable"
+                    if owner:
+                        tasks.add_task(generate_and_ingest, topic, future)
         ms = round((time.perf_counter() - begin) * 1000, 3)
-        latencies.append(ms)
         response.headers["X-Server-Latency-Ms"] = str(ms)
         return {**result, "server_latency_ms": ms}
 
@@ -106,9 +175,10 @@ def create_app(cat: Catalogue | None = None, runner=run_topic) -> FastAPI:
 
     @app.post("/facts/{fact_id}/pull", dependencies=[Depends(admin)])
     def pull(fact_id: str, request: PullRequest) -> dict:
-        if not cat.pull_fact(fact_id, request.reason):
+        removed = cat.pull_fact(fact_id, request.reason)
+        if removed is None:
             raise HTTPException(404, "unknown fact")
-        return {"pulled": fact_id}
+        return {"pulled": fact_id, "already_pulled": not removed}
 
     @app.get("/health")
     def health() -> dict:
@@ -124,4 +194,4 @@ def create_app(cat: Catalogue | None = None, runner=run_topic) -> FastAPI:
     return app
 
 
-app = create_app()
+app = create_app(seed_dir=Path(os.getenv("SEED_DIR", "outputs")))

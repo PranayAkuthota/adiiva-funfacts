@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
-from .numbers import numbers_in
+from .numbers import mismatched_units, numbers_in
 from .text import content_stems, sentences, stem, words
 
 MAX_CHARS = 140
@@ -62,7 +62,7 @@ def load_seen_facts(out_dir: Path, exclude_slug: str) -> list[str]:
     that reruns stay comparable."""
     seen: list[str] = []
     for path in sorted(out_dir.glob("*.jsonl")):
-        if path.stem in (exclude_slug, "sample_10_topics"):
+        if path.stem in (exclude_slug, "sample_10_topics", "octopus_rerun"):
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
@@ -100,6 +100,19 @@ def prefilter(
         fail("true", "no cited evidence")
     elif missing := numbers_in(fact) - numbers_in(evidence):
         fail("true", "number(s) not in evidence: " + ", ".join(f"{n:g}" for n in sorted(missing)))
+    elif mismatched_units(fact, evidence):
+        fail("true", "unit differs from cited evidence")
     if is_duplicate(fact, seen):
         fail("new", "near-duplicate of an existing fact")
     return failures
+
+
+_PERSONAL = re.compile(
+    r"[$€£¥]|\b(?:salary|salaries|net worth|buy[ -]?outs?|earnings?|"
+    r"wealth|income|wages?|highest[ -]paid|millionaire|billionaire|dollars?|euros?|"
+    r"contract values?|private life|home address|medical history)\b", re.I)
+
+
+def restricted_personal_claim(fact: str) -> bool:
+    """Deterministic backstop for obvious personal details missed by a verifier."""
+    return bool(_PERSONAL.search(fact))

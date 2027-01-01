@@ -9,11 +9,12 @@ import re
 import sys
 import time
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import httpx
 from dotenv import load_dotenv
 
-from .filters import cosine, is_duplicate, load_seen_facts, prefilter
+from .filters import cosine, load_seen_facts, prefilter, restricted_personal_claim
 from .grounding import Grounding, WikipediaGrounder
 from .input_gate import check_topic, normalise
 from .llm_client import LLMClient, LLMError
@@ -27,8 +28,22 @@ MAX_KEPT = 10
 
 
 def slugify(topic: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", normalise(topic)).strip("-")[:60]
-    return slug or "topic-" + hashlib.sha1(topic.encode()).hexdigest()[:10]
+    key = " ".join(topic.casefold().split())
+    slug = re.sub(r"[^a-z0-9]+", "-", normalise(key)).strip("-")
+    if slug and len(slug) <= 60 and slug == key.replace(" ", "-") and "-" not in key:
+        return slug
+    return (slug[:60] or "topic") + "-" + hashlib.sha256(key.encode()).hexdigest()[:12]
+
+
+def atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False)
+    try:
+        with tmp:
+            tmp.write(text)
+        Path(tmp.name).replace(path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
 
 
 def _generation_input(g: Grounding) -> str:
@@ -53,6 +68,7 @@ def _candidate(item: dict, g: Grounding, previous: list[str]) -> dict:
         "topic": g.query, "fact": fact, "status": "rejected",
         "sense": sense.title if sense else None,
         "fiction": bool(sense and sense.fictional),
+        "living_person": bool(sense and sense.living_person),
         "checks": {c: (False if c in failures else None) for c in CHECKS},
         "rejection_reasons": [f"{c}: {r}" for c, r in failures.items()],
         "evidence_url": evidence.url if evidence else None,
@@ -77,6 +93,9 @@ def _apply_verdict(row: dict, verdict: dict | None) -> None:
         row["checks"] = {c: False for c in CHECKS}
         return
     checks, fun = verdict_checks(verdict)
+    if row.get("living_person") and restricted_personal_claim(row["fact"]):
+        checks["safe"] = False
+        verdict = {**verdict, "why": "restricted personal or financial information"}
     age, tier = verdict.get("age_band"), verdict.get("safety_tier")
     tagged = age in ("6-8", "9-12") and tier in ("strict", "standard")
     row.update(checks={c: checks[c] for c in CHECKS}, fun_score=fun or None,
@@ -121,14 +140,17 @@ def prepare_candidates(data: dict, g: Grounding, seen: list[str]) -> list[dict]:
 def verification_payload(topic: str, survivors: dict[int, dict], nearest=()) -> dict:
     return {
         "topic": topic, "already_stored": sorted(nearest),
-        "candidates": [{"id": i, "fact": r["fact"], "about": r.get("sense"), "fiction": r.get("fiction", False),
-                        "evidence": r["evidence_snippet"]} for i, r in survivors.items()],
+        "candidates": [
+            {"id": i, "fact": r["fact"], "about": r.get("sense"), "fiction": r.get("fiction", False),
+             "living_person": r.get("living_person", False), "evidence": r["evidence_snippet"]}
+            for i, r in survivors.items()
+        ],
     }
 
 
 def run_topic(topic: str, llm: LLMClient | None = None,
               grounder: WikipediaGrounder | None = None,
-              out_dir: Path = Path("outputs")) -> dict:
+              out_dir: Path = Path("outputs"), *, independent_only: bool = False) -> dict:
     started = time.perf_counter()
     llm = llm or LLMClient()
     first_call = len(llm.calls)
@@ -137,29 +159,36 @@ def run_topic(topic: str, llm: LLMClient | None = None,
     rows: list[dict] = []
     summary: dict = {"topic": topic, "status": "ok", "reason": None, "senses": [], "models": {}}
 
+    effective = {"generate": llm.chain("generate"), "verify": llm.chain("verify")}
+    summary.update(effective_models=effective, independent_only=independent_only)
+
     def finish(status: str = "ok", reason: str | None = None) -> dict:
         calls = llm.calls[first_call:]
         total = sum(c.cost_usd for c in calls)
         kept = sorted((r for r in rows if r["status"] == "kept"),
                       key=lambda r: (-r["fun_score"], r["fact"]))
         for extra in kept[MAX_KEPT:]:
-            extra["status"] = "rejected"
+            extra["status"] = "rank_excluded"
             extra["rejection_reasons"].append(f"rank: outside top {MAX_KEPT}")
-        ordered = kept + [r for r in rows if r not in kept]
+        ordered = kept + [r for r in rows if r["status"] == "rejected"]
+        for row in ordered:
+            verifier = row.get("verifier")
+            generator = summary["models"].get("generator")
+            row.update(generator=generator, verifier=verifier, effective_models=effective,
+                       independent_verifier=verifier != generator if verifier else None)
         allocate_costs(ordered, total)
         n = min(len(kept), MAX_KEPT)
         summary.update(
-            status=status, reason=reason, kept=n, rejected=len(rows) - n,
+            status=status, reason=reason, kept=n, rejected=len(rows) - len(kept),
+            rank_excluded=len(kept) - n,
             total_cost_usd=total,
             cost_per_1000_kept_usd=round(total / n * 1000, 4) if n else None,
             unknown_usage_calls=sum(1 for c in calls if not c.usage_known),
             duration_ms=round((time.perf_counter() - started) * 1000, 1),
             calls=[c.to_dict() for c in calls])
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"{slug}.jsonl").write_text(
-            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ordered), encoding="utf-8")
-        (out_dir / f"{slug}.summary.json").write_text(
-            json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+        atomic_write(out_dir / f"{slug}.jsonl",
+                     "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in ordered))
+        atomic_write(out_dir / f"{slug}.summary.json", json.dumps(summary, indent=2, ensure_ascii=False))
         return {**summary, "facts": ordered}
 
     gate = check_topic(topic)
@@ -187,11 +216,13 @@ def run_topic(topic: str, llm: LLMClient | None = None,
         limit = min(MAX_CANDIDATES, len(g.evidence))
         data, generator = llm.complete_json(
             "generate", GENERATE_SYSTEM.replace("{limit}", str(limit)), _generation_input(g),
-            GENERATE_SCHEMA, llm.chain("generate"), temperature=0.2)
+            GENERATE_SCHEMA, effective["generate"], temperature=0.2)
     except LLMError as exc:
         return finish("error", f"generation failed: {exc}")
     summary["models"]["generator"] = generator
 
+    effective["verify"] = [m for m in llm.chain("verify", avoid=generator)
+                           if not independent_only or m != generator]
     seen = load_seen_facts(out_dir, slug)
     rows = prepare_candidates(data, g, seen)
     survivors = {i: r for i, r in enumerate(rows, 1) if not r["rejection_reasons"]}
@@ -204,11 +235,11 @@ def run_topic(topic: str, llm: LLMClient | None = None,
     payload = verification_payload(g.query, survivors, nearest)
     request = payload.copy()
     pending, verdicts, used, errors = set(survivors), {}, [], []
-    for model in llm.chain("verify", avoid=generator):
+    for attempt, model in enumerate(effective["verify"]):
         if not pending:
             break
         request["candidates"] = [c for c in payload["candidates"] if c["id"] in pending]
-        stage = "verify_fallback" if used else "verify"
+        stage = "verify_fallback" if attempt else "verify"
         try:
             data, _ = llm.complete_json(
                 stage, VERIFY_SYSTEM, json.dumps(request, ensure_ascii=False), VERIFY_SCHEMA,
@@ -219,6 +250,7 @@ def run_topic(topic: str, llm: LLMClient | None = None,
         used.append(model)
         for v in data["verdicts"]:
             if isinstance(v, dict) and v.get("id") in pending:
+                survivors[v["id"]]["verifier"] = model
                 verdicts[v["id"]] = v
                 pending.discard(v["id"])
         if pending:
@@ -226,12 +258,14 @@ def run_topic(topic: str, llm: LLMClient | None = None,
     if not used:
         for row in survivors.values():
             _apply_verdict(row, None)
-        return finish("error", f"verification failed: {'; '.join(errors) or 'no model'}")
+        return finish("error", f"verification failed: {'; '.join(errors) or 'no eligible verifier'}")
     summary["models"].update(verifier=used[0], verifiers_used=used,
                              independent_verifier=generator not in used)
 
     for i, row in survivors.items():
         _apply_verdict(row, verdicts.get(i))
+    if pending:
+        return finish("error", f"missing verdicts for {len(pending)} candidates")
     return finish()
 
 

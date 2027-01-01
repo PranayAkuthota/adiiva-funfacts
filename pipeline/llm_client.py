@@ -7,6 +7,7 @@ import os
 import time
 from dataclasses import asdict, dataclass
 from typing import Callable
+from email.utils import parsedate_to_datetime
 
 import httpx
 
@@ -27,7 +28,19 @@ DEFAULT_GENERATORS = ["gemini-2.5-flash-lite", "openai/gpt-oss-20b",
 DEFAULT_VERIFIERS = ["openai/gpt-oss-20b", "gemini-2.5-flash-lite",
                      "openai/gpt-oss-120b", "gemini-3.1-flash-lite"]
 MAX_OUTPUT_TOKENS = 4000
-ATTEMPTS_PER_MODEL = 2
+ATTEMPTS_PER_MODEL = 3
+
+
+def retry_delay(response: httpx.Response, attempt: int) -> float:
+    header = response.headers.get("Retry-After", "").strip()
+    if header.isdigit():
+        return float(header)
+    if header:
+        try:
+            return max(0.0, parsedate_to_datetime(header).timestamp() - time.time())
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return 6.0 * 2**attempt
 
 
 def provider_of(model: str) -> str:
@@ -51,6 +64,9 @@ class CallRecord:
     ok: bool = False
     error: str | None = None
     usage_known: bool = False
+    http_status: int | None = None
+    json_parsed: bool = False
+    schema_valid: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -79,6 +95,7 @@ class LLMClient:
             "gemini": os.getenv("GEMINI_API_KEY", ""), "groq": os.getenv("GROQ_API_KEY", "")}
         self.http = http or httpx.Client(timeout=40)
         self.sleep = sleep
+        self.inter_call_seconds = 0.0
         self.calls: list[CallRecord] = []   # every attempt, including failures
 
     def chain(self, role: str, avoid: str | None = None) -> list[str]:
@@ -97,14 +114,18 @@ class LLMClient:
         errors = []
         for model in models:
             for attempt in range(ATTEMPTS_PER_MODEL):
+                if attempt == 0 and self.calls and self.inter_call_seconds > 0:
+                    self.sleep(self.inter_call_seconds)
                 record = CallRecord(stage, provider_of(model), model)
                 self.calls.append(record)
                 started = time.perf_counter()
                 try:
                     text = self._send(record, system, user, schema, temperature)
                     data = json.loads(text)
+                    record.json_parsed = True
                     if not matches_schema(data, schema):
                         raise ValueError("response does not match schema")
+                    record.schema_valid = True
                     record.ok = True
                     return data, model
                 except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
@@ -114,10 +135,16 @@ class LLMClient:
                     log.warning("%s call failed: %s", stage, errors[-1])
                     if status and status != 429 and status < 500:
                         break               # e.g. 401/404: retrying won't help
-                    if attempt + 1 < ATTEMPTS_PER_MODEL:
-                        self.sleep(1.5)
+                    if status in (429, 503):
+                        delay = retry_delay(exc.response, attempt)
+                    elif attempt == 0:
+                        delay = 1.5
+                    else:
+                        break
                 finally:
                     record.latency_ms = round((time.perf_counter() - started) * 1000, 1)
+                if attempt + 1 < ATTEMPTS_PER_MODEL:
+                    self.sleep(delay)
         raise LLMError("; ".join(errors) or "no API key configured")
 
     def _send(self, record: CallRecord, system: str, user: str, schema: dict,
@@ -145,6 +172,7 @@ class LLMClient:
                     "thinkingConfig": thinking,
                 },
             })
+        record.http_status = response.status_code
         response.raise_for_status()
         body = response.json()
         usage = body["usageMetadata"]
@@ -172,6 +200,7 @@ class LLMClient:
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": user}],
             })
+        record.http_status = response.status_code
         response.raise_for_status()
         body = response.json()
         usage = body["usage"]
