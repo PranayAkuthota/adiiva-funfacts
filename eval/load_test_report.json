@@ -1,22 +1,27 @@
 {
   "requests": 2000,
   "concurrency": 50,
-  "elapsed_s": 7.5602340000041295,
+  "elapsed_s": 7.1325029589934275,
   "outcomes": {
     "ok": 2000
   },
   "successful": 2000,
-  "throughput_rps": 264.54207634299513,
-  "attempted_rps": 264.54207634299513,
-  "server_ms": {
-    "p50": 0.122,
-    "p95": 0.487,
-    "p99": 15.063
+  "throughput_rps": 280.40647322524904,
+  "attempted_rps": 280.40647322524904,
+  "server_total_ms": {
+    "p50": 0.573,
+    "p95": 1.404,
+    "p99": 13.149
+  },
+  "handler_ms": {
+    "p50": 0.116,
+    "p95": 0.416,
+    "p99": 6.998
   },
   "client_ms": {
-    "p50": 98.258,
-    "p95": 672.602,
-    "p99": 1226.082
+    "p50": 92.076,
+    "p95": 655.991,
+    "p99": 1196.574
   },
   "server_p99_under_50ms": true,
   "target": "local",

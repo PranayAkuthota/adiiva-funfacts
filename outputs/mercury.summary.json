@@ -23,56 +23,64 @@
     }
   ],
   "models": {
-    "generator": "gemini-2.5-flash-lite",
+    "generator": "gemini-3.1-flash-lite",
     "verifier": "openai/gpt-oss-20b",
     "verifiers_used": [
       "openai/gpt-oss-20b"
     ],
     "independent_verifier": true
   },
+  "effective_models": {
+    "generate": [
+      "gemini-3.1-flash-lite",
+      "openai/gpt-oss-120b",
+      "gemini-3.5-flash-lite"
+    ],
+    "verify": [
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b",
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "independent_only": true,
   "grounding_note": null,
-  "kept": 10,
-  "rejected": 2,
-  "total_cost_usd": 0.00127453,
-  "cost_per_1000_kept_usd": 0.1275,
-  "unknown_usage_calls": 1,
-  "duration_ms": 9278.8,
+  "kept": 5,
+  "rejected": 3,
+  "rank_excluded": 0,
+  "total_cost_usd": 0.00174503,
+  "cost_per_1000_kept_usd": 0.349,
+  "unknown_usage_calls": 0,
+  "duration_ms": 5580.9,
   "calls": [
     {
       "stage": "generate",
       "provider": "gemini",
-      "model": "gemini-2.5-flash-lite",
-      "prompt_tokens": 2332,
-      "completion_tokens": 491,
-      "latency_ms": 1960.7,
-      "cost_usd": 0.00042960000000000003,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 2371,
+      "completion_tokens": 336,
+      "latency_ms": 1261.7,
+      "cost_usd": 0.00109675,
       "ok": true,
       "error": null,
-      "usage_known": true
+      "usage_known": true,
+      "http_status": 200,
+      "json_parsed": true,
+      "schema_valid": true
     },
     {
       "stage": "verify",
       "provider": "groq",
       "model": "openai/gpt-oss-20b",
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "latency_ms": 1618.1,
-      "cost_usd": 0.0,
-      "ok": false,
-      "error": "HTTP 429",
-      "usage_known": false
-    },
-    {
-      "stage": "verify",
-      "provider": "groq",
-      "model": "openai/gpt-oss-20b",
-      "prompt_tokens": 1817,
-      "completion_tokens": 1489,
-      "latency_ms": 2376.1,
-      "cost_usd": 0.00084493,
+      "prompt_tokens": 1556,
+      "completion_tokens": 1066,
+      "latency_ms": 1620.2,
+      "cost_usd": 0.00064828,
       "ok": true,
       "error": null,
-      "usage_known": true
+      "usage_known": true,
+      "http_status": 200,
+      "json_parsed": true,
+      "schema_valid": true
     }
   ]
 }

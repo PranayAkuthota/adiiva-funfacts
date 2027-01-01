@@ -11,44 +11,64 @@
     }
   ],
   "models": {
-    "generator": "gemini-2.5-flash-lite",
+    "generator": "gemini-3.1-flash-lite",
     "verifier": "openai/gpt-oss-20b",
     "verifiers_used": [
       "openai/gpt-oss-20b"
     ],
     "independent_verifier": true
   },
+  "effective_models": {
+    "generate": [
+      "gemini-3.1-flash-lite",
+      "openai/gpt-oss-120b",
+      "gemini-3.5-flash-lite"
+    ],
+    "verify": [
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b",
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "independent_only": true,
   "grounding_note": null,
-  "kept": 9,
-  "rejected": 6,
-  "total_cost_usd": 0.00114746,
-  "cost_per_1000_kept_usd": 0.1275,
+  "kept": 5,
+  "rejected": 2,
+  "rank_excluded": 0,
+  "total_cost_usd": 0.0015938200000000001,
+  "cost_per_1000_kept_usd": 0.3188,
   "unknown_usage_calls": 0,
-  "duration_ms": 4757.5,
+  "duration_ms": 3593.5,
   "calls": [
     {
       "stage": "generate",
       "provider": "gemini",
-      "model": "gemini-2.5-flash-lite",
-      "prompt_tokens": 2414,
-      "completion_tokens": 578,
-      "latency_ms": 2184.8,
-      "cost_usd": 0.00047260000000000005,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 2453,
+      "completion_tokens": 301,
+      "latency_ms": 1497.1,
+      "cost_usd": 0.00106475,
       "ok": true,
       "error": null,
-      "usage_known": true
+      "usage_known": true,
+      "http_status": 200,
+      "json_parsed": true,
+      "schema_valid": true
     },
     {
       "stage": "verify",
       "provider": "groq",
       "model": "openai/gpt-oss-20b",
-      "prompt_tokens": 1850,
-      "completion_tokens": 1001,
-      "latency_ms": 1569.0,
-      "cost_usd": 0.00067486,
+      "prompt_tokens": 1435,
+      "completion_tokens": 792,
+      "latency_ms": 1062.2,
+      "cost_usd": 0.0005290700000000001,
       "ok": true,
       "error": null,
-      "usage_known": true
+      "usage_known": true,
+      "http_status": 200,
+      "json_parsed": true,
+      "schema_valid": true
     }
   ]
 }
