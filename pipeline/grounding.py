@@ -62,7 +62,7 @@ class Grounding:
 
 def sense_words_for(title: str) -> list[str]:
     match = re.search(r"\((.+)\)$", title)
-    if not match:
+    if not match or not match.group(1).strip():
         return []
     qualifier = match.group(1).lower()
     synonyms = {"mythology": ["god", "goddess", "myth", "roman", "greek"],
@@ -89,6 +89,18 @@ def select_sentences(extract: str, limit: int) -> list[str]:
     return (head + [rest[i] for i in picked])[:limit]
 
 
+def _mapping(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _records(value) -> list[dict]:
+    return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
+
+
+def _pages(data: dict) -> list[dict]:
+    return _records(_mapping(data.get("query")).get("pages"))
+
+
 class WikipediaGrounder:
     def __init__(self, client: httpx.Client | None = None):
         agent = os.getenv("WIKI_USER_AGENT", "adiiva-funfacts/0.1")
@@ -98,21 +110,29 @@ class WikipediaGrounder:
         base = {"action": "query", "format": "json", "formatversion": "2"}
         response = self.client.get(API_URL, params={**base, **params})
         response.raise_for_status()
-        return response.json()
+        return _mapping(response.json())
 
     def _page(self, title: str) -> dict | None:
         data = self._query(
             titles=title, redirects="1", prop="extracts|categories|pageprops|description|info",
             explaintext="1", exsectionformat="wiki", inprop="url",
             clcategories="Category:Living people")
-        page = data["query"]["pages"][0]
-        return None if page.get("missing") or page.get("invalid") else page
+        pages = _pages(data)
+        if not pages or pages[0].get("missing") or pages[0].get("invalid"):
+            return None
+        page = pages[0]
+        if not isinstance(page.get("title"), str) or not page["title"].strip():
+            return None
+        return page
 
     def _correct_spelling(self, topic: str) -> str | None:
-        data = self._query(list="search", srsearch=topic, srlimit="3", srinfo="suggestion")["query"]
-        candidates = [data.get("searchinfo", {}).get("suggestion"),
-                      *(r["title"] for r in data.get("search", []))]
-        for candidate in filter(None, candidates):
+        data = self._query(list="search", srsearch=topic, srlimit="3", srinfo="suggestion")
+        query = _mapping(data.get("query"))
+        candidates = [_mapping(query.get("searchinfo")).get("suggestion"),
+                      *(r.get("title") for r in _records(query.get("search")))]
+        for candidate in candidates:
+            if not isinstance(candidate, str) or not candidate.strip():
+                continue
             if SequenceMatcher(None, topic.lower(), candidate.lower()).ratio() >= 0.75:
                 return candidate
         return None
@@ -123,8 +143,9 @@ class WikipediaGrounder:
         links = self._query(titles=page_title, prop="links", plnamespace="0", pllimit="500")
         pattern = re.compile(rf"^{re.escape(base)} \((.+)\)$", re.I)
         titles = [
-            link["title"] for link in links["query"]["pages"][0].get("links", [])
-            if (m := pattern.match(link["title"])) and not _SKIP_QUALIFIERS.search(m.group(1))
+            title for page in _pages(links) for link in _records(page.get("links"))
+            if isinstance(title := link.get("title"), str)
+            and (m := pattern.match(title)) and not _SKIP_QUALIFIERS.search(m.group(1))
         ][:50]
         if not titles:
             return []
@@ -132,17 +153,21 @@ class WikipediaGrounder:
         cursor: dict[str, str] = {}
         for _ in range(5):
             data = self._query(titles="|".join(titles), prop="pageviews", pvipdays="30", **cursor)
-            for page in data["query"]["pages"]:
-                if "pageviews" in page:
-                    views[page["title"]] = sum(v or 0 for v in page["pageviews"].values())
-            if not (cursor := data.get("continue", {})):
+            for page in _pages(data):
+                title = page.get("title")
+                if isinstance(title, str) and title in views:
+                    counts = _mapping(page.get("pageviews")).values()
+                    views[title] = sum(v for v in counts if isinstance(v, int))
+            if not (cursor := _mapping(data.get("continue"))):
                 break
         return sorted(titles, key=lambda t: (-views.get(t, 0), t))[:MAX_SENSES]
 
     def _to_sense(self, page: dict, index: int, limit: int) -> Sense:
         title, url = page["title"], page["fullurl"]
-        description = page.get("description", "")
-        extract = page.get("extract", "")
+        description = page.get("description")
+        if not isinstance(description, str):
+            description = ""
+        extract = page["extract"]
         label = re.search(r"\((.+)\)$", title)
         opening = f"{description} {extract[:250]}".lower()
         sense = Sense(
@@ -169,9 +194,12 @@ class WikipediaGrounder:
             return result
 
         pages = [page]
-        if "disambiguation" in page.get("pageprops", {}):
+        if "disambiguation" in _mapping(page.get("pageprops")):
             result.ambiguous = True
             pages = [p for t in self._sense_titles(page["title"]) if (p := self._page(t))]
+        # Only articles with both text and an auditable source can supply evidence.
+        pages = [p for p in pages if all(isinstance(p.get(k), str) and p[k].strip()
+                                         for k in ("extract", "fullurl"))]
         if pages:
             limit = MAX_SENTENCES // len(pages)
             result.senses = [self._to_sense(p, i, limit) for i, p in enumerate(pages, 1)]

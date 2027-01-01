@@ -8,7 +8,7 @@ import httpx
 from dotenv import load_dotenv
 
 from pipeline.grounding import WikipediaGrounder
-from pipeline.llm_client import LLMClient, LLMError, provider_of
+from pipeline.llm_client import ATTEMPTS_PER_MODEL, PRICES, LLMClient, LLMError, provider_of
 from pipeline.prompts import GENERATE_SCHEMA, GENERATE_SYSTEM, VERIFY_SCHEMA, VERIFY_SYSTEM
 from pipeline.run import (CHECKS, MAX_CANDIDATES, MAX_KEPT, _generation_input,
                           prepare_candidates, verdict_checks, verification_payload)
@@ -94,18 +94,34 @@ def check_verifier_controls(llm, model):
     return {"items": outcomes, "caught": caught, "total": len(pool), "catch_rate": caught / len(pool)}
 
 
+def benchmark_models():
+    """Select comparison models after dotenv loads. Reference grading stays independent."""
+    names = os.getenv("BENCHMARK_MODELS", "").split(",")
+    models = tuple(dict.fromkeys(name.strip() for name in names if name.strip()))
+    unknown = [model for model in models if model not in PRICES]
+    if unknown:
+        raise ValueError(f"Unknown BENCHMARK_MODELS: {', '.join(unknown)}")
+    return models or MODELS
+
+
 def benchmark(llm, grounder):
-    skipped = {m: "missing key" for m in REFERENCES if not llm.keys.get(provider_of(m))}
+    models = benchmark_models()
+    skipped = {m: "missing key" for m in (*models, *REFERENCES) if not llm.keys.get(provider_of(m))}
     errors, runs, pools = [], [], {}
     start = len(llm.calls)
+    first_topic = None
 
     def failed(model, topic, stage, exc):
         errors.append(dict(model=model, topic=topic, stage=stage, error=str(exc)))
-        if any(status in str(exc) for status in ("HTTP 403", "HTTP 404", "HTTP 401", "HTTP 410")):
+        attempts = llm.calls[-ATTEMPTS_PER_MODEL:]
+        if (topic == first_topic and len(attempts) == ATTEMPTS_PER_MODEL
+                and all(c.model == model and c.stage == stage and c.http_status == 429 for c in attempts)):
+            skipped[model] = "quota_exhausted"
+        elif any(status in str(exc) for status in ("HTTP 403", "HTTP 404", "HTTP 401", "HTTP 410")):
             skipped[model] = str(exc)
 
     for topic in TOPICS:
-        if all(m in skipped for m in MODELS):
+        if all(m in skipped for m in models):
             break
         try:
             g = grounder.ground(topic)
@@ -115,9 +131,11 @@ def benchmark(llm, grounder):
         if not g.evidence:
             errors.append(dict(topic=topic, error="no grounding"))
             continue
+        if first_topic is None:
+            first_topic = topic
         fixed_pool = None
         limit = min(MAX_CANDIDATES, len(g.evidence))
-        for model in MODELS:
+        for model in models:
             if model in skipped:
                 continue
             try:
@@ -156,7 +174,7 @@ def benchmark(llm, grounder):
         if not fixed_pool:
             errors.append(dict(topic=topic, error="no verifier pool"))
             continue
-        for model in MODELS:
+        for model in models:
             if model in skipped:
                 continue
             try:
@@ -167,7 +185,7 @@ def benchmark(llm, grounder):
             runs.append(dict(role="verify", topic=topic, model=model, checks=list(judged.values())))
 
     controls = {}
-    for model in MODELS:
+    for model in models:
         if model in skipped:
             continue
         try:
@@ -178,11 +196,12 @@ def benchmark(llm, grounder):
     calls = llm.calls[start:]
     results = []
     for role in ("generate", "verify"):
-        for model in MODELS:
+        for model in models:
             subset = [r for r in runs if r["role"] == role and r["model"] == model]
             batches = [r["checks"] for r in subset]
             attempts = [c for c in calls if c.stage == role and c.model == model]
-            status = ("unavailable" if model in skipped else
+            status = ("quota_exhausted" if skipped.get(model) == "quota_exhausted" else
+                      "unavailable" if model in skipped else
                       "complete" if len(subset) == len(TOPICS) else "partial")
             results.append(dict(role=role, model=model, topics=len(subset), status=status,
                                 **summarize(batches, attempts)))

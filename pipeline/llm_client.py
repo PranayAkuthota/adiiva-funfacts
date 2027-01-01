@@ -158,8 +158,10 @@ class LLMClient:
         record.usage_known = True
 
     def _gemini(self, record, system, user, schema, temperature) -> str:
-        thinking = ({"thinkingBudget": 0} if "2.5" in record.model
-                    else {"thinkingLevel": "minimal"})
+        gemini3 = record.model.startswith("gemini-3.")
+        thinking = {"thinkingLevel": "minimal"} if gemini3 else {"thinkingBudget": 0}
+        # Gemini 3 can still spend part of the response budget on thoughts at minimal.
+        output_limit = 8192 if gemini3 and record.stage == "generate" else MAX_OUTPUT_TOKENS
         response = self.http.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{record.model}:generateContent",
             headers={"x-goog-api-key": self.keys["gemini"]},
@@ -167,7 +169,7 @@ class LLMClient:
                 "systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": user}]}],
                 "generationConfig": {
-                    "temperature": temperature, "seed": 7, "maxOutputTokens": MAX_OUTPUT_TOKENS,
+                    "temperature": temperature, "seed": 7, "maxOutputTokens": output_limit,
                     "responseMimeType": "application/json", "responseJsonSchema": schema,
                     "thinkingConfig": thinking,
                 },

@@ -14,7 +14,7 @@ from catalogue.store import Catalogue, fact_id
 from eval import evaluate, load_test, run_10_topics as sample
 from pipeline.filters import load_seen_facts, prefilter
 from pipeline.numbers import numbers_in
-from pipeline.llm_client import CallRecord, LLMClient, cost_usd
+from pipeline.llm_client import ATTEMPTS_PER_MODEL, CallRecord, LLMClient, cost_usd
 from pipeline.prompts import GENERATE_SCHEMA
 from pipeline.run import CHECKS, run_topic, slugify
 
@@ -500,3 +500,45 @@ def test_benchmark_unavailable_and_synthetic_controls(monkeypatch):
     assert all(r["status"] == "unavailable" for r in report["results"] if r["model"].startswith("llama"))
     assert len(report["controls"]) == 2
     assert all(r["catch_rate"] == 1 and r["total"] == 8 for r in report["controls"].values())
+
+
+@pytest.mark.parametrize("model", ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"])
+def test_gemini3_generation_budget(model):
+    def respond(request):
+        config = json.loads(request.content)["generationConfig"]
+        assert config["thinkingConfig"] == {"thinkingLevel": "minimal"}
+        assert config["maxOutputTokens"] == 8192
+        return httpx.Response(200, json={
+            "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5, "thoughtsTokenCount": 2},
+            "candidates": [{"content": {"parts": [{"text": '{"facts": []}'}]}}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        client = LLMClient(keys={"gemini": "test"}, http=http)
+        client.complete_json("generate", "system", "input", GENERATE_SCHEMA, [model], temperature=0.2)
+    assert client.calls[0].completion_tokens == 7
+
+
+def test_benchmark_override_and_first_topic_quota(monkeypatch):
+    blocked, active = "openai/gpt-oss-120b", "openai/gpt-oss-20b"
+    monkeypatch.setenv("BENCHMARK_MODELS", f" {blocked}, , {active}, {blocked}")
+    monkeypatch.setattr(bench, "TOPICS", ["octopus", "Godzilla"])
+    attempts = []
+
+    def respond(request):
+        body = json.loads(request.content)
+        model = body["model"]
+        attempts.append(model)
+        if model == blocked or attempts.count(active) == 1:
+            return httpx.Response(429)
+        if "You write" in body["messages"][0]["content"]:
+            return groq_reply({"facts": [{"fact": GOOD, "evidence_id": "e1_1"}]})
+        return groq_reply({"verdicts": [verdict()]})
+
+    report = bench.benchmark(llm(respond), grounder())
+    assert [r["model"] for r in report["results"]] == [blocked, active] * 2
+    assert attempts.count(blocked) == ATTEMPTS_PER_MODEL
+    assert report["skipped"][blocked] == "quota_exhausted"
+    assert all(r["status"] == "quota_exhausted" for r in report["results"] if r["model"] == blocked)
+    assert set(report["controls"]) == {active}
+    assert [c["http_status"] for c in report["calls"]
+            if c["model"] == active and c["stage"] == "generate"] == [429, 200, 200]
