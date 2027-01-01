@@ -32,10 +32,12 @@ $('gb').onclick=async()=>{const out=$('gout');out.textContent='Running…';$('gb
     r.facts.forEach(f=>card(f,out));telemetry()}catch(e){out.textContent='';fail(e,out)}$('gb').disabled=false};
 $('fb').onclick=async()=>{const q=new URLSearchParams();for(const k of['topic','reader_id','age_band','safety_tier','sense'])if($(k).value)q.set(k,$(k).value);
   try{const r=await api('/fetch?'+q);$('status').textContent=`${r.status} · ${r.server_latency_ms} ms ${r.senses.length?'· Senses: '+r.senses.join(', '):''}`;
-    for(const f of r.facts){const a=card(f,$('fout'));$('fout').prepend(a);
+    const batch=document.createElement("div");
+    for(const f of r.facts){const a=card(f,batch);
       el('button','Audit',a).onclick=async()=>el('pre',JSON.stringify(await api(`/facts/${f.fact_id}/audit`),null,2),a);
       el('button','Pull (Takedown)',a).onclick=async()=>{const i=el('input','',a);i.placeholder='Reason';
         el('button','Confirm pull',a).onclick=async()=>{try{await api(`/facts/${f.fact_id}/pull`,{reason:i.value});el('p','Pulled',a,'no');telemetry()}catch(e){fail(e,a)}}}}
+    $('fout').prepend(batch);
     telemetry(r.server_latency_ms)}catch(e){fail(e,$('fout'))}};
 telemetry();
 </script></html>

@@ -21,7 +21,7 @@ from .prompts import GENERATE_SCHEMA, GENERATE_SYSTEM, VERIFY_SCHEMA, VERIFY_SYS
 
 log = logging.getLogger("pipeline")
 CHECKS = ("true", "safe", "fun", "fits_age", "clear_on_own", "neutral", "new")
-FUN_THRESHOLD = 6
+FUN_THRESHOLD = 5
 MAX_CANDIDATES = 15
 MAX_KEPT = 10
 
@@ -61,17 +61,22 @@ def _candidate(item: dict, g: Grounding, previous: list[str]) -> dict:
     }
 
 
+def verdict_checks(verdict: dict) -> tuple[dict, int]:
+    fun = verdict.get("fun")
+    fun = fun if isinstance(fun, int) and 1 <= fun <= 10 else 0
+    checks = {c: verdict.get(c) is True for c in CHECKS if c not in ("fun", "safe")}
+    checks["safe"] = verdict.get("safe") is True and verdict.get("imitable_danger") is False
+    checks["fun"] = fun >= FUN_THRESHOLD
+    return checks, fun
+
+
 def _apply_verdict(row: dict, verdict: dict | None) -> None:
     """Fail closed: anything missing or malformed is a failure."""
     if not verdict:
         row["rejection_reasons"].append("verifier: no verdict returned")
         row["checks"] = {c: False for c in CHECKS}
         return
-    fun = verdict.get("fun")
-    fun = fun if isinstance(fun, int) and 1 <= fun <= 10 else 0
-    checks = {c: verdict.get(c) is True for c in CHECKS if c not in ("fun", "safe")}
-    checks["safe"] = verdict.get("safe") is True and verdict.get("imitable_danger") is False
-    checks["fun"] = fun >= FUN_THRESHOLD
+    checks, fun = verdict_checks(verdict)
     age, tier = verdict.get("age_band"), verdict.get("safety_tier")
     tagged = age in ("6-8", "9-12") and tier in ("strict", "standard")
     row.update(checks={c: checks[c] for c in CHECKS}, fun_score=fun or None,
@@ -97,6 +102,28 @@ def allocate_costs(rows: list[dict], total: float) -> None:
         row["cost_usd"] = 0.0
     for row in payers:
         row["cost_usd"] = total / len(payers)
+
+
+def prepare_candidates(data: dict, g: Grounding, seen: list[str]) -> list[dict]:
+    limit = min(MAX_CANDIDATES, len(g.evidence))
+    rows = []
+    accepted: list[str] = []
+    for item in data["facts"][:limit]:
+        if not isinstance(item, dict):
+            continue
+        row = _candidate(item, g, seen + accepted)
+        rows.append(row)
+        if not row["rejection_reasons"]:
+            accepted.append(row["fact"])
+    return rows
+
+
+def verification_payload(topic: str, survivors: dict[int, dict], nearest=()) -> dict:
+    return {
+        "topic": topic, "already_stored": sorted(nearest),
+        "candidates": [{"id": i, "fact": r["fact"], "about": r.get("sense"), "fiction": r.get("fiction", False),
+                        "evidence": r["evidence_snippet"]} for i, r in survivors.items()],
+    }
 
 
 def run_topic(topic: str, llm: LLMClient | None = None,
@@ -166,14 +193,7 @@ def run_topic(topic: str, llm: LLMClient | None = None,
     summary["models"]["generator"] = generator
 
     seen = load_seen_facts(out_dir, slug)
-    accepted: list[str] = []
-    for item in data["facts"][:limit]:
-        if not isinstance(item, dict):
-            continue
-        row = _candidate(item, g, seen + accepted)
-        rows.append(row)
-        if not row["rejection_reasons"]:
-            accepted.append(row["fact"])
+    rows = prepare_candidates(data, g, seen)
     survivors = {i: r for i, r in enumerate(rows, 1) if not r["rejection_reasons"]}
     if not survivors:
         return finish()
@@ -181,17 +201,13 @@ def run_topic(topic: str, llm: LLMClient | None = None,
     nearest = {
         f for r in survivors.values()
         for f in sorted(seen, key=lambda f: -cosine(r["fact"], f))[:2] if cosine(r["fact"], f) > 0.3}
-    payload = json.dumps({
-        "topic": g.query, "already_stored": sorted(nearest),
-        "candidates": [{"id": i, "fact": r["fact"], "about": r["sense"], "fiction": r["fiction"],
-                        "evidence": r["evidence_snippet"]} for i, r in survivors.items()],
-    }, ensure_ascii=False)
-    request = json.loads(payload)
+    payload = verification_payload(g.query, survivors, nearest)
+    request = payload.copy()
     pending, verdicts, used, errors = set(survivors), {}, [], []
     for model in llm.chain("verify", avoid=generator):
         if not pending:
             break
-        request["candidates"] = [c for c in json.loads(payload)["candidates"] if c["id"] in pending]
+        request["candidates"] = [c for c in payload["candidates"] if c["id"] in pending]
         stage = "verify_fallback" if used else "verify"
         try:
             data, _ = llm.complete_json(

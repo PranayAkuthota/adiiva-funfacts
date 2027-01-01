@@ -2,12 +2,11 @@ services:
   - type: web
     name: adiiva-funfacts
     runtime: docker
-    plan: starter          # a persistent disk needs a paid plan
+    # Reviewer demo: ephemeral SQLite is seeded from outputs/ at startup.
+    plan: free
     healthCheckPath: /health
-    disk: {name: data, mountPath: /data, sizeGB: 1}
     envVars:
-      - {key: DB_PATH, value: /data/catalogue.db}
-      - {key: ADMIN_TOKEN, generateValue: true}
+      - {key: DB_PATH, value: /tmp/catalogue.db}
       - {key: READER_SALT, generateValue: true}
       - {key: GEMINI_API_KEY, sync: false}
       - {key: GROQ_API_KEY, sync: false}

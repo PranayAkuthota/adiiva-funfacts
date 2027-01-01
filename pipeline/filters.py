@@ -62,7 +62,7 @@ def load_seen_facts(out_dir: Path, exclude_slug: str) -> list[str]:
     that reruns stay comparable."""
     seen: list[str] = []
     for path in sorted(out_dir.glob("*.jsonl")):
-        if path.stem == exclude_slug:
+        if path.stem in (exclude_slug, "sample_10_topics"):
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)

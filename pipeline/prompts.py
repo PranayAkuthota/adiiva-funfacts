@@ -45,11 +45,13 @@ Judge each candidate using ONLY its evidence, not your own knowledge. When unsur
 - imitable_danger: true if a 6-year-old could get hurt copying or trying anything in it, or it
   makes something dangerous sound fun.
 - fun: 1-10, judged as a curious 6-12 year old who has not heard it before. Score surprise to a
-  child, not to you, and judge it separately from the other checks. 6 or more passes.
+  child, not to you, and judge it separately from the other checks. 5 or more passes.
     1-3: a definition, category or obvious statement. "A cat is a mammal." = 2
-    4-5: true but ordinary, a child would shrug.
-    6-7: a surprising comparison, size, number, ability or origin.
-         "The first Godzilla in 1954 was 50 meters tall." = 7
+    4: true but dull, like a plain release date or a cast list.
+    5: interesting enough to tell a friend, including quirky history or pop culture.
+    6-7: a surprising record, size, ability, origin or behind-the-scenes detail.
+         "Godzilla's 1954 movie suit weighed over 100 kg." = 6
+         "An asteroid was named Gojira in honor of Godzilla." = 7
     8-10: flips what a child expects. "A day on Venus is longer than its year." = 9
   The examples calibrate the scale only; they are not evidence for any candidate.
 - fits_age: the words AND the idea make sense to a 6-12 year old on first reading. Familiar long

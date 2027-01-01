@@ -12,11 +12,13 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-# USD per 1M tokens (input, output). Checked 31 Dec 2026; re-check before billing claims.
+# USD per 1M tokens (input, output). Re-check provider pricing before billing claims.
 # Cached-input discounts are ignored, so costs err on the high side.
 PRICES = {
     "gemini-2.5-flash-lite": (0.10, 0.40),
     "gemini-3.1-flash-lite": (0.25, 1.50),
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "llama-3.3-70b-versatile": (0.59, 0.79),
     "openai/gpt-oss-20b": (0.17, 0.36),
     "openai/gpt-oss-120b": (0.33, 0.71),
 }
@@ -58,6 +60,18 @@ class LLMError(RuntimeError):
     pass
 
 
+def matches_schema(data, schema: dict) -> bool:
+    """Validate the small JSON schema subset in prompts, including JSON-only providers."""
+    kind = schema["type"]
+    if kind == "object":
+        return (isinstance(data, dict) and data.keys() == schema["properties"].keys()
+                and all(matches_schema(data[k], spec) for k, spec in schema["properties"].items()))
+    if kind == "array":
+        return isinstance(data, list) and all(matches_schema(item, schema["items"]) for item in data)
+    expected = {"integer": int, "boolean": bool, "string": str}[kind]
+    return type(data) is expected and ("enum" not in schema or data in schema["enum"])
+
+
 class LLMClient:
     def __init__(self, keys: dict[str, str] | None = None, http: httpx.Client | None = None,
                  sleep: Callable[[float], None] = time.sleep):
@@ -89,8 +103,8 @@ class LLMClient:
                 try:
                     text = self._send(record, system, user, schema, temperature)
                     data = json.loads(text)
-                    if not all(k in data for k in schema["required"]):
-                        raise ValueError("response is missing required keys")
+                    if not matches_schema(data, schema):
+                        raise ValueError("response does not match schema")
                     record.ok = True
                     return data, model
                 except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
@@ -140,16 +154,23 @@ class LLMClient:
         return body["candidates"][0]["content"]["parts"][0]["text"]
 
     def _groq(self, record, system, user, schema, temperature) -> str:
+        if "gpt-oss" in record.model:
+            options = {
+                "reasoning_effort": "low",
+                "response_format": {"type": "json_schema", "json_schema": {
+                    "name": "result", "strict": True, "schema": schema}},
+            }
+        else:
+            options = {"response_format": {"type": "json_object"}}
+            system += "\nReturn only a JSON object matching this schema: " + json.dumps(schema)
         response = self.http.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {self.keys['groq']}"},
             json={
                 "model": record.model, "temperature": temperature, "seed": 7,
-                "reasoning_effort": "low", "max_completion_tokens": MAX_OUTPUT_TOKENS,
+                **options, "max_completion_tokens": MAX_OUTPUT_TOKENS,
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": user}],
-                "response_format": {"type": "json_schema", "json_schema": {
-                    "name": "result", "strict": True, "schema": schema}},
             })
         response.raise_for_status()
         body = response.json()
