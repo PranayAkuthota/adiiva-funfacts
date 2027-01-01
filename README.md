@@ -76,13 +76,26 @@ curl -fsS -X POST "$BASE/generate" -H 'Content-Type: application/json' \
   -d '{"topic":"octopus"}'
 ```
 
-**Takedown changes shared state.** Run this optional example on a disposable local instance. It uses the same seed-derived ID from the fetch above. The reason must contain 3–500 characters. Repeating a pull returns `already_pulled: true`.
+**Takedown changes shared state.** Run this optional example on a disposable local instance. It fetches a fact from that local instance with a fresh reader ID. The reason must contain 3–500 characters. Repeating a pull returns `already_pulled: true`.
 
 ```bash
 LOCAL=http://127.0.0.1:8000
-curl -fsS -X POST "$LOCAL/facts/$ID/pull" -H 'Content-Type: application/json' \
-  -d '{"reason":"Local reviewer takedown test"}'
-curl -fsS "$LOCAL/facts/$ID/audit"
+READER=$(python -c 'import uuid; print(uuid.uuid4())')
+if BATCH=$(curl -fsSG "$LOCAL/fetch" --data-urlencode 'topic=octopus' \
+  --data-urlencode "reader_id=$READER" --data-urlencode 'limit=1'); then
+  ID=$(python -c '
+import json, sys
+facts = json.load(sys.stdin)["facts"]
+print(facts[0]["fact_id"] if facts else "")
+' <<< "$BATCH")
+  if [ -n "$ID" ]; then
+    curl -fsS -X POST "$LOCAL/facts/$ID/pull" -H 'Content-Type: application/json' \
+      -d '{"reason":"Local reviewer takedown test"}'
+    curl -fsS "$LOCAL/facts/$ID/audit"
+  else
+    echo 'No local Octopus facts available. Skipping takedown.'
+  fi
+fi
 ```
 
 If you set `ADMIN_TOKEN` on your deployment, send `X-Admin-Token` for both POST routes or use **Optional admin access** in the UI. The [Render blueprint](render.yaml) leaves it unset for reviewers.

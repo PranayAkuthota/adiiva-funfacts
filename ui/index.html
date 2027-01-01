@@ -19,7 +19,9 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;parent?.append(e);return e};
 async function api(url,body){
   const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':$('token').value},body:JSON.stringify(body)});
-  const j=await r.json();
+  let j;
+  try{j=await r.json()}
+  catch{throw Error('The server returned an unexpected response. Please try again in a moment.')}
   if(!r.ok){
     const detail=Array.isArray(j.detail)?j.detail[0]?.msg:j.detail;
     throw Error(typeof detail==='string'?detail.replace(/\s+/g,' ').trim():'Please check your input and try again.');

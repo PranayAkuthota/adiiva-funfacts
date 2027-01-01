@@ -42,8 +42,7 @@ def fk_grade(fact: str, topic_names: Iterable[str] = ()) -> float:
 
 
 def cosine(a: str, b: str) -> float:
-    """Lexical cosine over content-word stems. Misses synonym paraphrases;
-    the verifier's `new` check and Phase 2 embeddings cover those."""
+    """Cosine similarity over lexical vectors of stem counts. Synonym paraphrases can be missed."""
     va, vb = Counter(content_stems(a)), Counter(content_stems(b))
     dot = sum(va[k] * vb[k] for k in va)
     norm = math.sqrt(sum(v * v for v in va.values()) * sum(v * v for v in vb.values()))

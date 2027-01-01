@@ -1,8 +1,10 @@
+import hashlib
 import json
 
 import pytest
 
-from catalogue.store import Catalogue
+from catalogue.seed import seed
+from catalogue.store import Catalogue, fact_id
 from pipeline.run import run_topic
 
 from .fakes import groq_reply, grounder, llm
@@ -59,3 +61,50 @@ def test_verifier_partial_response_falls_back(tmp_path):
     result = run_topic("octopus", llm(handler), grounder(), tmp_path)
     assert result["kept"] == 2
     assert [c["stage"] for c in result["calls"]] == ["generate", "verify", "verify_fallback"]
+
+
+@pytest.mark.parametrize("variant", [
+    "AN OCTOPUS HAS THREE HEARTS.",
+    "  An   octopus has\tthree hearts.  ",
+    "An octopus has three hearts!",
+])
+def test_quarantine_variants_on_ingest_and_reseed(tmp_path, variant):
+    original = "An octopus has three hearts."
+    row = fact("octopus", variant)
+    manifest = tmp_path / "quarantine.json"
+    manifest.write_text(json.dumps([original]))
+    (tmp_path / "octopus.jsonl").write_text(json.dumps(row))
+
+    cat = Catalogue(":memory:")
+    cat.reconcile_seeds([], {original})
+    assert cat.ingest(row)["reason"] == "audit quarantine"
+    assert seed(cat, tmp_path, manifest) == 0
+    assert not cat.fetch("octopus", "reader")["facts"]
+
+    # A variant already live before the audit must disappear on reconciliation.
+    existing = Catalogue(":memory:")
+    assert existing.ingest(row)["inserted"]
+    assert seed(existing, tmp_path, manifest) == 0
+    assert seed(existing, tmp_path, manifest) == 0
+    assert existing.audit(fact_id(original))["status"] == "pulled"
+    assert not existing.fetch("octopus", "reader")["facts"]
+    assert existing.ingest(row)["reason"] == "audit quarantine"
+
+
+def test_quarantine_accepts_existing_hash_formats():
+    text = "An octopus has three hearts."
+    raw = hashlib.sha256(text.encode()).hexdigest()
+    canonical = hashlib.sha256(b"an octopus has three hearts").hexdigest()
+    cat = Catalogue(":memory:")
+    for key in (raw, raw[:16], canonical, fact_id(text)):
+        cat.reconcile_seeds([], {key})
+        assert cat.ingest(fact("octopus", text))["reason"] == "audit quarantine"
+
+
+def test_store_validates_trimmed_pull_reason(cat):
+    fid = next(iter(cat.match("octopus")))
+    for invalid in ("   ", " ab ", "a" * 501):
+        with pytest.raises(ValueError):
+            cat.pull_fact(fid, invalid)
+    assert cat.pull_fact(fid, "  inaccurate  ")
+    assert cat.audit(fid)["pulled_reason"] == "inaccurate"

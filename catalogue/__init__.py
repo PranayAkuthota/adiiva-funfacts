@@ -1,1 +1,1 @@
-"""Phase 2: SQLite + FTS5 + embeddings store and fetch."""
+"""SQLite catalogue with FTS5 search and lexical vectors for deduplication."""

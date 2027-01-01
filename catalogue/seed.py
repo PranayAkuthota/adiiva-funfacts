@@ -8,6 +8,7 @@ from .store import Catalogue
 
 
 def quarantine_entries(path: Path) -> set[str]:
+    """Preserve source entries for evaluation. The store normalizes them during reconciliation."""
     if path.exists():
         entries = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(entries, list) or not all(isinstance(x, str) for x in entries):

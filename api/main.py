@@ -7,12 +7,12 @@ import time
 from collections import deque
 from concurrent.futures import Future
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, StringConstraints
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import MutableHeaders
 
@@ -24,14 +24,15 @@ from pipeline.run import run_topic, slugify
 load_dotenv()
 log = logging.getLogger("api")
 UI = Path(__file__).parent.parent / "ui" / "index.html"
+Topic = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
 
 class GenerateRequest(BaseModel):
-    topic: str = Field(min_length=1, max_length=200)
+    topic: Topic
 
 
 class PullRequest(BaseModel):
-    reason: str = Field(min_length=3, max_length=500)
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=500)]
 
 
 def admin(x_admin_token: str = Header("")) -> None:
@@ -144,7 +145,7 @@ def create_app(cat: Catalogue | None = None, runner=None, *, seed_dir=Path("outp
 
     @app.get("/fetch")
     def fetch(response: Response, tasks: BackgroundTasks,
-              topic: str = Query(min_length=1, max_length=200),
+              topic: Topic,
               reader_id: str = Query(min_length=1, max_length=200),
               age_band: Literal["6-8", "9-12", "all"] = "all",
               safety_tier: Literal["strict", "standard"] = "strict",

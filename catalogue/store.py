@@ -36,6 +36,13 @@ def fact_id(text: str) -> str:
     return hashlib.sha256(_clean(text).encode()).hexdigest()[:16]
 
 
+def _quarantine_key(entry: str) -> str:
+    entry = entry.strip()
+    if re.fullmatch(r"[0-9a-fA-F]{16}|[0-9a-fA-F]{64}", entry):
+        return entry.lower()
+    return fact_id(entry)
+
+
 def forms(text: str) -> set[str]:
     """Every plausible singular/plural/alias spelling of a topic."""
     t = _clean(text)
@@ -92,7 +99,7 @@ class Catalogue:
     def reconcile_seeds(self, rows: list[dict], blocked: set[str]) -> int:
         """Refresh matching seed data without resetting reader history or tombstones."""
         with self.lock:
-            self.quarantine = blocked
+            self.quarantine = {_quarantine_key(entry) for entry in blocked}
             for fid, row in list(self.live.items()):
                 if self.blocked(row["fact"]):
                     self.pull_fact(fid, "Automated audit quarantine")
@@ -197,6 +204,9 @@ class Catalogue:
 
     def pull_fact(self, fact_id: str, reason: str) -> bool | None:
         """True on first removal, False if already pulled, None for unknown IDs."""
+        reason = reason.strip()
+        if not 3 <= len(reason) <= 500:
+            raise ValueError("Takedown reason must contain 3–500 characters")
         with self.lock, self.db:
             if fact_id not in self.live:
                 return False if fact_id in self.vectors else None
