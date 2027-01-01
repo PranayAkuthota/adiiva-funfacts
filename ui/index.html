@@ -19,7 +19,13 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;parent?.append(e);return e};
 async function api(url,body){
   const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':$('token').value},body:JSON.stringify(body)});
-  const j=await r.json(); if(!r.ok) throw Error(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail)); return j}
+  const j=await r.json();
+  if(!r.ok){
+    const detail=Array.isArray(j.detail)?j.detail[0]?.msg:j.detail;
+    throw Error(typeof detail==='string'?detail.replace(/\s+/g,' ').trim():'Please check your input and try again.');
+  }
+  return j;
+}
 async function telemetry(last){
   const m=await api('/metrics').catch(()=>null); if(!m)return;
   $('bar').textContent=`Facts: ${m.live} · Pulled: ${m.pulled} · Last handler: ${last??'–'} ms · Server p99: ${m.p99_ms??'–'} ms · Last cost/1k kept: ${m.last_cost_per_1000_kept_usd==null?'–':'$'+m.last_cost_per_1000_kept_usd}`}
@@ -73,16 +79,27 @@ function readerCard(f,batch){
   pull.onclick=()=>{
     pull.disabled=true;
     const reason=el('input','',a);
-    reason.placeholder='Reason';
+    reason.placeholder='Reason (min 3 chars, e.g. inaccurate)';
+    reason.size=reason.placeholder.length;
+    reason.style.maxWidth='90%';
     const confirm=el('button','Confirm pull',a);
+    const error=el('div','',a,'no');
+    error.setAttribute('role','alert');
     confirm.onclick=async()=>{
+      error.textContent='';
+      const value=reason.value.trim();
+      if(value.length<3){
+        error.textContent='Please enter a reason (at least 3 characters).';
+        reason.focus();
+        return;
+      }
       confirm.disabled=true;
       try{
-        await api(path+'/pull',{reason:reason.value});
+        await api(path+'/pull',{reason:value});
         a.remove();
         $('status').textContent='Fact pulled.';
         telemetry();
-      }catch(e){confirm.disabled=false;fail(e,a)}
+      }catch(e){confirm.disabled=false;error.textContent=e.message}
     };
   };
 }
