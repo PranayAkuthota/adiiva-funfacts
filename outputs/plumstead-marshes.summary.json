@@ -1,0 +1,15 @@
+{
+  "topic": "Plumstead Marshes",
+  "status": "no_grounding",
+  "reason": "no Wikipedia article found",
+  "senses": [],
+  "models": {},
+  "grounding_note": "no Wikipedia article found",
+  "kept": 0,
+  "rejected": 0,
+  "total_cost_usd": 0,
+  "cost_per_1000_kept_usd": null,
+  "unknown_usage_calls": 0,
+  "duration_ms": 912.1,
+  "calls": []
+}

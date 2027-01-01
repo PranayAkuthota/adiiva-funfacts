@@ -1,0 +1,26 @@
+{
+  "requests": 2000,
+  "concurrency": 50,
+  "elapsed_s": 7.5602340000041295,
+  "outcomes": {
+    "ok": 2000
+  },
+  "successful": 2000,
+  "throughput_rps": 264.54207634299513,
+  "attempted_rps": 264.54207634299513,
+  "server_ms": {
+    "p50": 0.122,
+    "p95": 0.487,
+    "p99": 15.063
+  },
+  "client_ms": {
+    "p50": 98.258,
+    "p95": 672.602,
+    "p99": 1226.082
+  },
+  "server_p99_under_50ms": true,
+  "target": "local",
+  "readers": 1000,
+  "facts": 10000,
+  "topics": 500
+}

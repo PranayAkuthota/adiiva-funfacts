@@ -13,15 +13,18 @@
   "models": {
     "generator": "gemini-2.5-flash-lite",
     "verifier": "openai/gpt-oss-20b",
+    "verifiers_used": [
+      "openai/gpt-oss-20b"
+    ],
     "independent_verifier": true
   },
   "grounding_note": null,
   "kept": 10,
   "rejected": 3,
-  "total_cost_usd": 0.00129323,
-  "cost_per_1000_kept_usd": 0.1293,
+  "total_cost_usd": 0.00092866,
+  "cost_per_1000_kept_usd": 0.0929,
   "unknown_usage_calls": 0,
-  "duration_ms": 5506.7,
+  "duration_ms": 3858.0,
   "calls": [
     {
       "stage": "generate",
@@ -29,7 +32,7 @@
       "model": "gemini-2.5-flash-lite",
       "prompt_tokens": 1944,
       "completion_tokens": 495,
-      "latency_ms": 2395.5,
+      "latency_ms": 1896.5,
       "cost_usd": 0.0003924,
       "ok": true,
       "error": null,
@@ -39,10 +42,10 @@
       "stage": "verify",
       "provider": "groq",
       "model": "openai/gpt-oss-20b",
-      "prompt_tokens": 1627,
-      "completion_tokens": 1734,
-      "latency_ms": 2264.9,
-      "cost_usd": 0.00090083,
+      "prompt_tokens": 1670,
+      "completion_tokens": 701,
+      "latency_ms": 1228.9,
+      "cost_usd": 0.00053626,
       "ok": true,
       "error": null,
       "usage_known": true

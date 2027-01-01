@@ -1,0 +1,78 @@
+{
+  "topic": "Lionel Messi",
+  "status": "ok",
+  "reason": null,
+  "senses": [
+    {
+      "title": "Lionel Messi",
+      "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+      "fiction": false,
+      "living_person": true
+    }
+  ],
+  "models": {
+    "generator": "gemini-2.5-flash-lite",
+    "verifier": "gemini-2.5-flash-lite",
+    "verifiers_used": [
+      "gemini-2.5-flash-lite"
+    ],
+    "independent_verifier": false
+  },
+  "grounding_note": null,
+  "kept": 10,
+  "rejected": 3,
+  "total_cost_usd": 0.0009584,
+  "cost_per_1000_kept_usd": 0.0958,
+  "unknown_usage_calls": 2,
+  "duration_ms": 7035.3,
+  "calls": [
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2155,
+      "completion_tokens": 594,
+      "latency_ms": 2164.8,
+      "cost_usd": 0.0004531,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1619.4,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 50.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1505,
+      "completion_tokens": 887,
+      "latency_ms": 2220.3,
+      "cost_usd": 0.0005053,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    }
+  ]
+}

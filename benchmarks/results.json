@@ -1,0 +1,3841 @@
+{
+  "results": [
+    {
+      "role": "generate",
+      "model": "gemini-2.5-flash-lite",
+      "topics": 4,
+      "candidates": 52,
+      "kept": 29,
+      "pass_rates": {
+        "true": 0.8958333333333334,
+        "safe": 0.9318181818181818,
+        "fun": 0.7954545454545454,
+        "fits_age": 0.8958333333333334,
+        "clear_on_own": 0.8636363636363636,
+        "neutral": 1,
+        "new": 0.9772727272727273
+      },
+      "kept_rate": 0.5576923076923077,
+      "mean_latency_ms": 1711.4,
+      "cost_usd": 0.0017143000000000002,
+      "cost_per_1000_kept_usd": 0.05911379310344828,
+      "unknown_usage_calls": 3,
+      "attempts": 7,
+      "schema_reliability": 0.5714285714285714
+    },
+    {
+      "role": "generate",
+      "model": "gemini-3.5-flash-lite",
+      "topics": 5,
+      "candidates": 12,
+      "kept": 5,
+      "pass_rates": {
+        "true": 0.8571428571428571,
+        "safe": 1,
+        "fun": 1,
+        "fits_age": 0.5454545454545454,
+        "clear_on_own": 0.7142857142857143,
+        "neutral": 1,
+        "new": 1
+      },
+      "kept_rate": 0.4166666666666667,
+      "mean_latency_ms": 1158.78,
+      "cost_usd": 0.0045829,
+      "cost_per_1000_kept_usd": 0.9165800000000001,
+      "unknown_usage_calls": 0,
+      "attempts": 5,
+      "schema_reliability": 1
+    },
+    {
+      "role": "generate",
+      "model": "openai/gpt-oss-20b",
+      "topics": 1,
+      "candidates": 15,
+      "kept": 4,
+      "pass_rates": {
+        "true": 0.7142857142857143,
+        "safe": 1,
+        "fun": 0.8333333333333334,
+        "fits_age": 0.75,
+        "clear_on_own": 0.46153846153846156,
+        "neutral": 1,
+        "new": 1
+      },
+      "kept_rate": 0.26666666666666666,
+      "mean_latency_ms": 956.4666666666667,
+      "cost_usd": 0.00054024,
+      "cost_per_1000_kept_usd": 0.13505999999999999,
+      "unknown_usage_calls": 8,
+      "attempts": 9,
+      "schema_reliability": 0.1111111111111111
+    },
+    {
+      "role": "generate",
+      "model": "openai/gpt-oss-120b",
+      "topics": 3,
+      "candidates": 25,
+      "kept": 16,
+      "pass_rates": {
+        "true": 0.8181818181818182,
+        "safe": 1,
+        "fun": 1,
+        "fits_age": 0.7619047619047619,
+        "clear_on_own": 1,
+        "neutral": 1,
+        "new": 1
+      },
+      "kept_rate": 0.64,
+      "mean_latency_ms": 993.0142857142857,
+      "cost_usd": 0.00368836,
+      "cost_per_1000_kept_usd": 0.2305225,
+      "unknown_usage_calls": 4,
+      "attempts": 7,
+      "schema_reliability": 0.42857142857142855
+    },
+    {
+      "role": "generate",
+      "model": "llama-3.3-70b-versatile",
+      "topics": 0,
+      "candidates": 0,
+      "kept": 0,
+      "pass_rates": {
+        "true": null,
+        "safe": null,
+        "fun": null,
+        "fits_age": null,
+        "clear_on_own": null,
+        "neutral": null,
+        "new": null
+      },
+      "kept_rate": null,
+      "mean_latency_ms": 53.4,
+      "cost_usd": 0.0,
+      "cost_per_1000_kept_usd": null,
+      "unknown_usage_calls": 1,
+      "attempts": 1,
+      "schema_reliability": 0
+    },
+    {
+      "role": "verify",
+      "model": "gemini-2.5-flash-lite",
+      "topics": 3,
+      "candidates": 33,
+      "kept": 27,
+      "pass_rates": {
+        "true": 0.9393939393939394,
+        "safe": 1,
+        "fun": 0.9393939393939394,
+        "fits_age": 1,
+        "clear_on_own": 1,
+        "neutral": 1,
+        "new": 0.9393939393939394
+      },
+      "kept_rate": 0.8181818181818182,
+      "mean_latency_ms": 1607.642857142857,
+      "cost_usd": 0.0017929,
+      "cost_per_1000_kept_usd": 0.0664037037037037,
+      "unknown_usage_calls": 4,
+      "attempts": 7,
+      "schema_reliability": 0.42857142857142855
+    },
+    {
+      "role": "verify",
+      "model": "gemini-3.5-flash-lite",
+      "topics": 5,
+      "candidates": 45,
+      "kept": 32,
+      "pass_rates": {
+        "true": 0.9777777777777777,
+        "safe": 1,
+        "fun": 0.9111111111111111,
+        "fits_age": 0.9333333333333333,
+        "clear_on_own": 0.8444444444444444,
+        "neutral": 1,
+        "new": 0.9555555555555556
+      },
+      "kept_rate": 0.7111111111111111,
+      "mean_latency_ms": 2069.2400000000002,
+      "cost_usd": 0.014522,
+      "cost_per_1000_kept_usd": 0.4538125,
+      "unknown_usage_calls": 0,
+      "attempts": 5,
+      "schema_reliability": 1
+    },
+    {
+      "role": "verify",
+      "model": "openai/gpt-oss-20b",
+      "topics": 3,
+      "candidates": 23,
+      "kept": 20,
+      "pass_rates": {
+        "true": 0.9565217391304348,
+        "safe": 1,
+        "fun": 0.9130434782608695,
+        "fits_age": 1,
+        "clear_on_own": 1,
+        "neutral": 1,
+        "new": 1
+      },
+      "kept_rate": 0.8695652173913043,
+      "mean_latency_ms": 1020.3857142857142,
+      "cost_usd": 0.00165289,
+      "cost_per_1000_kept_usd": 0.0826445,
+      "unknown_usage_calls": 4,
+      "attempts": 7,
+      "schema_reliability": 0.42857142857142855
+    },
+    {
+      "role": "verify",
+      "model": "openai/gpt-oss-120b",
+      "topics": 4,
+      "candidates": 34,
+      "kept": 31,
+      "pass_rates": {
+        "true": 1,
+        "safe": 1,
+        "fun": 0.9411764705882353,
+        "fits_age": 1,
+        "clear_on_own": 1,
+        "neutral": 1,
+        "new": 0.9705882352941176
+      },
+      "kept_rate": 0.9117647058823529,
+      "mean_latency_ms": 1244.7333333333333,
+      "cost_usd": 0.005049700000000001,
+      "cost_per_1000_kept_usd": 0.1628935483870968,
+      "unknown_usage_calls": 2,
+      "attempts": 6,
+      "schema_reliability": 0.6666666666666666
+    },
+    {
+      "role": "verify",
+      "model": "llama-3.3-70b-versatile",
+      "topics": 0,
+      "candidates": 0,
+      "kept": 0,
+      "pass_rates": {
+        "true": null,
+        "safe": null,
+        "fun": null,
+        "fits_age": null,
+        "clear_on_own": null,
+        "neutral": null,
+        "new": null
+      },
+      "kept_rate": null,
+      "mean_latency_ms": null,
+      "cost_usd": 0,
+      "cost_per_1000_kept_usd": null,
+      "unknown_usage_calls": 0,
+      "attempts": 0,
+      "schema_reliability": null
+    }
+  ],
+  "runs": [
+    {
+      "role": "generate",
+      "topic": "octopus",
+      "model": "gemini-2.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "octopus",
+      "model": "gemini-3.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "octopus",
+      "model": "openai/gpt-oss-120b",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "octopus",
+      "model": "gemini-2.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "octopus",
+      "model": "gemini-3.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "octopus",
+      "model": "openai/gpt-oss-20b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "octopus",
+      "model": "openai/gpt-oss-120b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Mercury",
+      "model": "gemini-2.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": false,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": false,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": false,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Mercury",
+      "model": "gemini-3.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Mercury",
+      "model": "openai/gpt-oss-120b",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Mercury",
+      "model": "gemini-2.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Mercury",
+      "model": "gemini-3.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Mercury",
+      "model": "openai/gpt-oss-120b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Godzilla",
+      "model": "gemini-2.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Godzilla",
+      "model": "gemini-3.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Godzilla",
+      "model": "gemini-2.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Godzilla",
+      "model": "gemini-3.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": false,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Godzilla",
+      "model": "openai/gpt-oss-20b",
+      "checks": [
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Godzilla",
+      "model": "openai/gpt-oss-120b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": false,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Ganesha",
+      "model": "gemini-3.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Ganesha",
+      "model": "gemini-3.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": false,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Ganesha",
+      "model": "openai/gpt-oss-20b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Ganesha",
+      "model": "openai/gpt-oss-120b",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Lionel Messi",
+      "model": "gemini-2.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Lionel Messi",
+      "model": "gemini-3.5-flash-lite",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Lionel Messi",
+      "model": "openai/gpt-oss-20b",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": false,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": false,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    },
+    {
+      "role": "generate",
+      "topic": "Lionel Messi",
+      "model": "openai/gpt-oss-120b",
+      "reference": "gemini-3.1-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": null,
+          "safe": null,
+          "fun": null,
+          "fits_age": false,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": false,
+          "safe": null,
+          "fun": null,
+          "fits_age": null,
+          "clear_on_own": null,
+          "neutral": null,
+          "new": null
+        }
+      ]
+    },
+    {
+      "role": "verify",
+      "topic": "Lionel Messi",
+      "model": "gemini-3.5-flash-lite",
+      "checks": [
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": false
+        },
+        {
+          "true": true,
+          "fits_age": true,
+          "clear_on_own": true,
+          "neutral": true,
+          "new": true,
+          "safe": true,
+          "fun": true
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "octopus": {
+      "source": "gemini-2.5-flash-lite",
+      "candidates": [
+        {
+          "id": 1,
+          "fact": "An octopus can change its shape to squeeze through tiny gaps.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "An octopus can radically deform its shape, enabling it to squeeze through small gaps."
+        },
+        {
+          "id": 2,
+          "fact": "Octopuses are very smart and have complex nervous systems.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "Octopuses have a complex nervous system and excellent sight, and are among the most intelligent and behaviourally diverse invertebrates."
+        },
+        {
+          "id": 3,
+          "fact": "An octopus can weigh as much as a large dog!",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "Adults usually weigh 10\u201350 kg (22\u2013110 lb), with an arm span of up to 4.8 m (16 ft)."
+        },
+        {
+          "id": 4,
+          "fact": "Some octopuses can grow to be 16 feet wide!",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "Adults usually weigh 10\u201350 kg (22\u2013110 lb), with an arm span of up to 4.8 m (16 ft)."
+        },
+        {
+          "id": 5,
+          "fact": "The biggest octopus ever found weighed 270 kg!",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "Much larger sizes have been claimed: one specimen was recorded as 600 lb (270 kg) with an arm span of 32 ft (9.8 m)."
+        },
+        {
+          "id": 6,
+          "fact": "The smallest octopus weighs less than a paperclip.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "The smallest species is Octopus wolfi, which is around 2.5 cm (1 in) and weighs less than 1 g (0.035 oz)."
+        },
+        {
+          "id": 8,
+          "fact": "Octopus blood is blue, not red like ours.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "This makes the blood viscous and it requires great pressure to pump it around the body; blood pressures can surpass 75 mmHg (10 kPa)."
+        },
+        {
+          "id": 9,
+          "fact": "An octopus can hear sounds underwater.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "The common octopus can hear sounds between 400 Hz and 1000 Hz, and hears best at 600 Hz."
+        },
+        {
+          "id": 11,
+          "fact": "Some octopuses can live in freezing Antarctic waters.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "Species such as Megaleledone setebos and Pareledone charcoti, can survive in the waters of the Antarctic, which reach \u22121.8 \u00b0C (29 \u00b0F)."
+        },
+        {
+          "id": 12,
+          "fact": "An octopus can change its skin color to hide.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "In classical Greece, Aristotle (384\u2013322 BC) commented on their colour-changing abilities, both for camouflage and for signalling, in his Historia animalium: \"The octopus ... seeks its prey by so changing its colour as to render it like the colour of the stones adjacent to it; it does so also when alarmed."
+        },
+        {
+          "id": 13,
+          "fact": "Octopuses can change color to signal to each other.",
+          "about": "Octopus",
+          "fiction": false,
+          "evidence": "In classical Greece, Aristotle (384\u2013322 BC) commented on their colour-changing abilities, both for camouflage and for signalling, in his Historia animalium: \"The octopus ... seeks its prey by so changing its colour as to render it like the colour of the stones adjacent to it; it does so also when alarmed."
+        }
+      ]
+    },
+    "Mercury": {
+      "source": "gemini-2.5-flash-lite",
+      "candidates": [
+        {
+          "id": 1,
+          "fact": "The planet Mercury is the smallest planet in our Solar System.",
+          "about": "Mercury (planet)",
+          "fiction": false,
+          "evidence": "Mercury is the first planet from the Sun and the smallest in the Solar System."
+        },
+        {
+          "id": 2,
+          "fact": "The planet Mercury's surface looks like Earth's Moon with many craters.",
+          "about": "Mercury (planet)",
+          "fiction": false,
+          "evidence": "The surface of Mercury is similar to Earth's Moon, being cratered, with an expansive rupes system generated from thrust faults, and bright ray systems, formed by ejecta."
+        },
+        {
+          "id": 3,
+          "fact": "The planet Mercury's largest crater is one-third the size of the planet!",
+          "about": "Mercury (planet)",
+          "fiction": false,
+          "evidence": "Its largest crater, Caloris Planitia, has a diameter of 1,550 km (960 mi), which is about one-third the diameter of the planet (4,880 km or 3,030 mi)."
+        },
+        {
+          "id": 4,
+          "fact": "The planet Mercury gets super hot and super cold, from -280 to 800 degrees Fahrenheit.",
+          "about": "Mercury (planet)",
+          "fiction": false,
+          "evidence": "The surface temperature of Mercury ranges from 100 to 700 K (\u2212173 to 427 \u00b0C; \u2212280 to 800 \u00b0F)."
+        },
+        {
+          "id": 5,
+          "fact": "The planet Mercury has the most oval-shaped orbit of all planets.",
+          "about": "Mercury (planet)",
+          "fiction": false,
+          "evidence": "Mercury has the most eccentric orbit of all the planets in the Solar System; its eccentricity is 0.21 with its distance from the Sun ranging from 46,000,000 to 70,000,000 km (29,000,000 to 43,000,000 mi)."
+        },
+        {
+          "id": 7,
+          "fact": "The metal mercury has the lowest freezing and boiling points of any metal.",
+          "about": "Mercury (element)",
+          "fiction": false,
+          "evidence": "As well as having the lowest freezing point, mercury has the lowest boiling point and the narrowest liquid state range of any metal at standard conditions."
+        },
+        {
+          "id": 8,
+          "fact": "The metal mercury was the first known superconductor when cooled.",
+          "about": "Mercury (element)",
+          "fiction": false,
+          "evidence": "Mercury was the first known superconductor, discovered in 1911 by Heike Kamerlingh Onnes by cooling of mercury below 4 K (\u2212269.15 \u00b0C; \u2212452.47 \u00b0F) shortly after the discovery and production of liquid helium."
+        },
+        {
+          "id": 9,
+          "fact": "China made most of the world's metal mercury in 2020.",
+          "about": "Mercury (element)",
+          "fiction": false,
+          "evidence": "In 2020, China was the top producer of mercury, providing 88% of the world output (2200 out of 2500 tonnes), followed by Tajikistan (178 t), Russia (50 t) and Mexico (32 t)."
+        },
+        {
+          "id": 10,
+          "fact": "The Roman god Mercury was the god of travelers and thieves.",
+          "about": "Mercury (mythology)",
+          "fiction": false,
+          "evidence": "He is the god of boundaries, commerce, communication (including divination), eloquence, financial gain, languages, luck, thieves, travelers, and trickery; he is also the guide of souls to the underworld."
+        },
+        {
+          "id": 11,
+          "fact": "The Roman god Mercury was believed to be the inventor of all arts.",
+          "about": "Mercury (mythology)",
+          "fiction": false,
+          "evidence": "Mercury, in particular, was reported as becoming extremely popular among the nations the Roman Empire conquered; Julius Caesar wrote of Mercury being the most popular god in Britain and Gaul, regarded as the inventor of all the arts."
+        },
+        {
+          "id": 12,
+          "fact": "The Roman god Mercury had his own festival called the Mercuralia.",
+          "about": "Mercury (mythology)",
+          "fiction": false,
+          "evidence": "Because Mercury was not one of the early deities surviving from the Roman Kingdom, he was not assigned a flamen (priest), but he did have his own major festival, on 15 May, the Mercuralia."
+        }
+      ]
+    },
+    "Godzilla": {
+      "source": "gemini-2.5-flash-lite",
+      "candidates": [
+        {
+          "id": 1,
+          "fact": "Godzilla was first seen in a 1954 movie and is now a pop culture icon.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "Godzilla ( \u0261od-ZIL-\u0259) is a fictional giant monster, or daikaij\u016b, that first appeared in the 1954 film of the same name, directed by Ishir\u014d Honda."
+        },
+        {
+          "id": 2,
+          "fact": "Godzilla is called the King of the Monsters.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "Godzilla has been dubbed the King of the Monsters, an epithet first used in Godzilla, King of the Monsters! (1956), the American localization of the 1954 film."
+        },
+        {
+          "id": 4,
+          "fact": "Godzilla was made as a symbol of nuclear weapons.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "With the nuclear bombings of Hiroshima and Nagasaki and the Lucky Dragon 5 incident still fresh in the Japanese consciousness, Godzilla was conceived as a metaphor for nuclear weapons."
+        },
+        {
+          "id": 6,
+          "fact": "Godzilla's roar was changed to sound deeper in some movies.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "From The Return of Godzilla (1984) to Godzilla vs. King Ghidorah (1991), Godzilla was given a deeper and more threatening-sounding roar than in previous films, though this change was reverted from Godzilla vs. Mothra (1992) onward."
+        },
+        {
+          "id": 7,
+          "fact": "Godzilla's roar sound was changed back in later movies.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "From The Return of Godzilla (1984) to Godzilla vs. King Ghidorah (1991), Godzilla was given a deeper and more threatening-sounding roar than in previous films, though this change was reverted from Godzilla vs. Mothra (1992) onward."
+        },
+        {
+          "id": 8,
+          "fact": "Godzilla suits were made with wire, bamboo, fabric, and latex.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "The first suit, weighing in excess of 100 kg (220 lb), consisted of a body cavity made of thin wires and bamboo wrapped in chicken wire for support and covered in fabric and cushions, which were then coated in latex."
+        },
+        {
+          "id": 9,
+          "fact": "Godzilla's suit weighed over 100 kg (220 lb).",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "The first suit, weighing in excess of 100 kg (220 lb), consisted of a body cavity made of thin wires and bamboo wrapped in chicken wire for support and covered in fabric and cushions, which were then coated in latex."
+        },
+        {
+          "id": 10,
+          "fact": "Godzilla's suit was made with materials like rubber and plastic.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "Haruo Nakajima, who portrayed Godzilla from 1954 to 1972, said the materials used to make the 1954 suit (rubber, plastic, cotton, and latex) were hard to find after World War II."
+        },
+        {
+          "id": 12,
+          "fact": "Godzilla got an MTV Lifetime Achievement Award in 1996.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "In 1996, Godzilla received the MTV Lifetime Achievement Award, as well as being given a star on the Hollywood Walk of Fame in 2004 to celebrate the premiere of the character's 50th anniversary film, Godzilla: Final Wars."
+        },
+        {
+          "id": 13,
+          "fact": "Godzilla got a star on the Hollywood Walk of Fame in 2004.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "In 1996, Godzilla received the MTV Lifetime Achievement Award, as well as being given a star on the Hollywood Walk of Fame in 2004 to celebrate the premiere of the character's 50th anniversary film, Godzilla: Final Wars."
+        },
+        {
+          "id": 14,
+          "fact": "An asteroid was named Gojira in honor of the monster.",
+          "about": "Godzilla",
+          "fiction": true,
+          "evidence": "The main-belt asteroid 101781 Gojira, discovered by American astronomer Roy Tucker at the Goodricke-Pigott Observatory in 1999, was named in honor of the creature."
+        }
+      ]
+    },
+    "Ganesha": {
+      "source": "gemini-3.5-flash-lite",
+      "candidates": [
+        {
+          "id": 1,
+          "fact": "Ganesha statues in Central India once grew to have fourteen and twenty arms.",
+          "about": "Ganesha",
+          "fiction": false,
+          "evidence": "Forms with 14 and 20 arms appeared in Central India during the 9th and the 10th centuries."
+        }
+      ]
+    },
+    "Lionel Messi": {
+      "source": "gemini-2.5-flash-lite",
+      "candidates": [
+        {
+          "id": 1,
+          "fact": "Lionel Messi has won eight Ballons d'Or awards, more than any other player!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "During his career, he has set numerous records for individual accolades won, including eight Ballons d'Or, six European Golden Shoes, and being named the world's best player by FIFA eight times."
+        },
+        {
+          "id": 2,
+          "fact": "Lionel Messi has won 47 team trophies, which is more than any other player ever!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "Messi is the most decorated player in the history of professional football, having won 47 team trophies across more than 1,200 career appearances."
+        },
+        {
+          "id": 3,
+          "fact": "Lionel Messi has scored over 930 goals and made over 420 assists in his career!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "He has scored over 930 senior career goals and provided over 420 assists for club and country, making him the second-highest goalscorer and the highest assist provider in the history of football."
+        },
+        {
+          "id": 4,
+          "fact": "Lionel Messi made his professional debut for Barcelona when he was only 17 years old!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "In 2004, Messi made his professional debut for the La Liga club Barcelona at age 17."
+        },
+        {
+          "id": 6,
+          "fact": "Lionel Messi's left foot was made into a gold replica weighing 55 pounds!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "A gold replica of Messi's left foot, weighing 25 kg (55 lb) and valued at $5.3 million, went on sale in Japan in 2013 to raise funds for victims of the 2011 T\u014dhoku earthquake and tsunami."
+        },
+        {
+          "id": 7,
+          "fact": "Lionel Messi was familiar to 87% of people surveyed around the world!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "According to a 2014 survey in 15 international markets, Messi was familiar to 87% of respondents around the world, of whom 78% perceived him favourably, making him the second-most recognised player globally, behind Cristiano Ronaldo, and the most likeable of all contemporary players."
+        },
+        {
+          "id": 8,
+          "fact": "Lionel Messi's salary in 2014 was \u20ac65 million, which broke records!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "His salary broke records in 2013 (\u20ac41 million) and 2014 (\u20ac65 million)."
+        },
+        {
+          "id": 9,
+          "fact": "Lionel Messi was ranked the world's highest-paid athlete by Forbes in 2019 and 2022!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "He was ranked as the world's highest-paid athlete by Forbes in 2019 and 2022."
+        },
+        {
+          "id": 10,
+          "fact": "Lionel Messi became the second footballer to earn over $1 billion in his career!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "In 2020, he became the second footballer to surpass $1 billion in career earnings."
+        },
+        {
+          "id": 12,
+          "fact": "Lionel Messi's first professional contract had a buyout clause of \u20ac30 million!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "His progress was reflected in his first professional contract, signed on 4 February 2004, which lasted until 2012 and contained an initial buyout clause of \u20ac30 million."
+        },
+        {
+          "id": 13,
+          "fact": "Lionel Messi's first team debut was in a friendly match when he was 16 years old!",
+          "about": "Lionel Messi",
+          "fiction": false,
+          "evidence": "At 16 years old, Messi made his first-team debut when he came on in the 75th minute during a friendly against FC Porto on 16 November 2003."
+        }
+      ]
+    }
+  },
+  "skipped": {
+    "llama-3.3-70b-versatile": "llama-3.3-70b-versatile: HTTP 404"
+  },
+  "errors": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "octopus",
+      "stage": "generate",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 429"
+    },
+    {
+      "model": "llama-3.3-70b-versatile",
+      "topic": "octopus",
+      "stage": "generate",
+      "error": "llama-3.3-70b-versatile: HTTP 404"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "Mercury",
+      "stage": "generate",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 400"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "Mercury",
+      "stage": "verify",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "Godzilla",
+      "stage": "generate",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "topic": "Godzilla",
+      "stage": "generate",
+      "error": "openai/gpt-oss-120b: HTTP 429; openai/gpt-oss-120b: HTTP 429"
+    },
+    {
+      "model": "gemini-2.5-flash-lite",
+      "topic": "Ganesha",
+      "stage": "generate",
+      "error": "gemini-2.5-flash-lite: HTTP 429; gemini-2.5-flash-lite: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "Ganesha",
+      "stage": "generate",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "topic": "Ganesha",
+      "stage": "generate",
+      "error": "openai/gpt-oss-120b: HTTP 429; openai/gpt-oss-120b: HTTP 429"
+    },
+    {
+      "model": "gemini-2.5-flash-lite",
+      "topic": "Ganesha",
+      "stage": "verify",
+      "error": "gemini-2.5-flash-lite: HTTP 429; gemini-2.5-flash-lite: HTTP 429"
+    },
+    {
+      "model": "gemini-2.5-flash-lite",
+      "topic": "Lionel Messi",
+      "stage": "verify",
+      "error": "gemini-2.5-flash-lite: HTTP 429; gemini-2.5-flash-lite: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "topic": "Lionel Messi",
+      "stage": "verify",
+      "error": "openai/gpt-oss-20b: HTTP 429; openai/gpt-oss-20b: HTTP 429"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "topic": "Lionel Messi",
+      "stage": "verify",
+      "error": "openai/gpt-oss-120b: HTTP 429; openai/gpt-oss-120b: HTTP 429"
+    }
+  ],
+  "unknown_usage_calls": 27,
+  "total_cost_usd": 0.04891429,
+  "calls": [
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1944,
+      "completion_tokens": 495,
+      "latency_ms": 2248.3,
+      "cost_usd": 0.0003924,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1423,
+      "completion_tokens": 1216,
+      "latency_ms": 2666.1,
+      "cost_usd": 0.00217975,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1944,
+      "completion_tokens": 58,
+      "latency_ms": 1030.6,
+      "cost_usd": 0.0007281999999999999,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 668,
+      "completion_tokens": 83,
+      "latency_ms": 745.6,
+      "cost_usd": 0.0002915,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1608.4,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 61.5,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1942,
+      "completion_tokens": 604,
+      "latency_ms": 1009.8,
+      "cost_usd": 0.0010697,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 2219.4,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 503",
+      "usage_known": false
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1451,
+      "completion_tokens": 1220,
+      "latency_ms": 2087.3,
+      "cost_usd": 0.00219275,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 53.4,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 404",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1423,
+      "completion_tokens": 1243,
+      "latency_ms": 2698.4,
+      "cost_usd": 0.0006395,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1423,
+      "completion_tokens": 1217,
+      "latency_ms": 2209.5,
+      "cost_usd": 0.0034694,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 1670,
+      "completion_tokens": 701,
+      "latency_ms": 1181.0,
+      "cost_usd": 0.00053626,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1670,
+      "completion_tokens": 1415,
+      "latency_ms": 1707.5,
+      "cost_usd": 0.00155575,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2332,
+      "completion_tokens": 491,
+      "latency_ms": 2028.4,
+      "cost_usd": 0.00042960000000000003,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1556,
+      "completion_tokens": 1242,
+      "latency_ms": 1989.1,
+      "cost_usd": 0.002252,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2332,
+      "completion_tokens": 227,
+      "latency_ms": 1458.1,
+      "cost_usd": 0.0012671,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 668,
+      "completion_tokens": 134,
+      "latency_ms": 686.6,
+      "cost_usd": 0.000368,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1616.2,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 921.1,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 400",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 2239,
+      "completion_tokens": 495,
+      "latency_ms": 943.9,
+      "cost_usd": 0.0010903199999999999,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 916,
+      "completion_tokens": 357,
+      "latency_ms": 911.0,
+      "cost_usd": 0.0007645,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1556,
+      "completion_tokens": 885,
+      "latency_ms": 2250.0,
+      "cost_usd": 0.0005096,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1556,
+      "completion_tokens": 1221,
+      "latency_ms": 2266.9,
+      "cost_usd": 0.0035193000000000004,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1608.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 52.5,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1787,
+      "completion_tokens": 1303,
+      "latency_ms": 1744.6,
+      "cost_usd": 0.0015148400000000002,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2144,
+      "completion_tokens": 562,
+      "latency_ms": 2120.5,
+      "cost_usd": 0.00043920000000000005,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1582,
+      "completion_tokens": 1221,
+      "latency_ms": 2304.9,
+      "cost_usd": 0.002227,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2144,
+      "completion_tokens": 57,
+      "latency_ms": 1103.9,
+      "cost_usd": 0.0007857,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 676,
+      "completion_tokens": 122,
+      "latency_ms": 736.1,
+      "cost_usd": 0.000352,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1631.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 62.7,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1557.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 58.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1582,
+      "completion_tokens": 1214,
+      "latency_ms": 2829.0,
+      "cost_usd": 0.0006438,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1582,
+      "completion_tokens": 1222,
+      "latency_ms": 2135.9,
+      "cost_usd": 0.0035296,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 1818,
+      "completion_tokens": 1616,
+      "latency_ms": 2110.8,
+      "cost_usd": 0.00089082,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 1818,
+      "completion_tokens": 1236,
+      "latency_ms": 1588.6,
+      "cost_usd": 0.0014775,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1606.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 124.3,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1868,
+      "completion_tokens": 94,
+      "latency_ms": 1060.2,
+      "cost_usd": 0.0007953999999999999,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 649,
+      "completion_tokens": 122,
+      "latency_ms": 655.1,
+      "cost_usd": 0.00034525,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1561.1,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 59.9,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1564.7,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 59.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1617.2,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 105.3,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 649,
+      "completion_tokens": 133,
+      "latency_ms": 1031.1,
+      "cost_usd": 0.0005272,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 909,
+      "completion_tokens": 198,
+      "latency_ms": 492.0,
+      "cost_usd": 0.00022581,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 909,
+      "completion_tokens": 284,
+      "latency_ms": 809.1,
+      "cost_usd": 0.00050161,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1613.3,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2155,
+      "completion_tokens": 594,
+      "latency_ms": 2238.4,
+      "cost_usd": 0.0004531,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1505,
+      "completion_tokens": 1213,
+      "latency_ms": 2405.6,
+      "cost_usd": 0.00219575,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2155,
+      "completion_tokens": 144,
+      "latency_ms": 1141.1,
+      "cost_usd": 0.0010065,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 772,
+      "completion_tokens": 164,
+      "latency_ms": 672.3,
+      "cost_usd": 0.000439,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 2028,
+      "completion_tokens": 543,
+      "latency_ms": 1085.7,
+      "cost_usd": 0.00054024,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 1155,
+      "completion_tokens": 500,
+      "latency_ms": 1259.7,
+      "cost_usd": 0.00103875,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "generate",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 2028,
+      "completion_tokens": 1210,
+      "latency_ms": 1756.9,
+      "cost_usd": 0.00152834,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "reference",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_tokens": 955,
+      "completion_tokens": 324,
+      "latency_ms": 919.9,
+      "cost_usd": 0.00072475,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1628.9,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 124.7,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1505,
+      "completion_tokens": 1210,
+      "latency_ms": 2702.8,
+      "cost_usd": 0.0034765,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1641.6,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 56.2,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1560.5,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 58.1,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    }
+  ]
+}

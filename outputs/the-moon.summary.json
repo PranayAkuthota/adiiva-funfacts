@@ -1,0 +1,54 @@
+{
+  "topic": "the moon",
+  "status": "ok",
+  "reason": null,
+  "senses": [
+    {
+      "title": "Moon",
+      "url": "https://en.wikipedia.org/wiki/Moon",
+      "fiction": false,
+      "living_person": false
+    }
+  ],
+  "models": {
+    "generator": "gemini-2.5-flash-lite",
+    "verifier": "openai/gpt-oss-20b",
+    "verifiers_used": [
+      "openai/gpt-oss-20b"
+    ],
+    "independent_verifier": true
+  },
+  "grounding_note": null,
+  "kept": 6,
+  "rejected": 4,
+  "total_cost_usd": 0.0008898200000000002,
+  "cost_per_1000_kept_usd": 0.1483,
+  "unknown_usage_calls": 0,
+  "duration_ms": 4103.2,
+  "calls": [
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 2356,
+      "completion_tokens": 378,
+      "latency_ms": 1903.8,
+      "cost_usd": 0.0003868000000000001,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 1610,
+      "completion_tokens": 637,
+      "latency_ms": 1173.2,
+      "cost_usd": 0.0005030200000000001,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    }
+  ]
+}

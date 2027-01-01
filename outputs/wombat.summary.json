@@ -1,0 +1,90 @@
+{
+  "topic": "wombat",
+  "status": "ok",
+  "reason": null,
+  "senses": [
+    {
+      "title": "Wombat",
+      "url": "https://en.wikipedia.org/wiki/Wombat",
+      "fiction": false,
+      "living_person": false
+    }
+  ],
+  "models": {
+    "generator": "gemini-2.5-flash-lite",
+    "verifier": "gemini-2.5-flash-lite",
+    "verifiers_used": [
+      "gemini-2.5-flash-lite"
+    ],
+    "independent_verifier": false
+  },
+  "grounding_note": null,
+  "kept": 6,
+  "rejected": 1,
+  "total_cost_usd": 0.0007343,
+  "cost_per_1000_kept_usd": 0.1224,
+  "unknown_usage_calls": 3,
+  "duration_ms": 7746.8,
+  "calls": [
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1697.2,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "generate",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1958,
+      "completion_tokens": 282,
+      "latency_ms": 1632.9,
+      "cost_usd": 0.0003086,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 1612.5,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 59.4,
+      "cost_usd": 0.0,
+      "ok": false,
+      "error": "HTTP 429",
+      "usage_known": false
+    },
+    {
+      "stage": "verify",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "prompt_tokens": 1129,
+      "completion_tokens": 782,
+      "latency_ms": 1997.9,
+      "cost_usd": 0.00042570000000000005,
+      "ok": true,
+      "error": null,
+      "usage_known": true
+    }
+  ]
+}

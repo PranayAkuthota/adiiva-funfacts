@@ -1,0 +1,676 @@
+{
+  "kept": 74,
+  "rejected": 37,
+  "total_cost_usd": 0.00942642,
+  "unknown_usage_calls": 11,
+  "cost_by_stage_usd": {
+    "generate": 0.003693,
+    "verify": 0.00573342,
+    "verify_fallback": 0
+  },
+  "cost_per_1000_kept_usd": 0.12738405405405406,
+  "cost_per_1000_kept_by_stage_usd": {
+    "generate": 0.049905405405405404,
+    "verify": 0.07747864864864866,
+    "verify_fallback": 0.0
+  },
+  "under_cost_ceiling": null,
+  "octopus_rerun": {
+    "first_kept": 10,
+    "rerun_kept": 10,
+    "kept_delta": 0,
+    "overlap_count": 10,
+    "jaccard": 1.0,
+    "status": "ok",
+    "reason": null,
+    "extra_cost_usd": 0.00092866,
+    "unknown_usage_calls": 0
+  },
+  "topics": [
+    {
+      "topic": "octopus",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Octopus",
+          "url": "https://en.wikipedia.org/wiki/Octopus",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "openai/gpt-oss-20b",
+        "verifiers_used": [
+          "openai/gpt-oss-20b"
+        ],
+        "independent_verifier": true
+      },
+      "grounding_note": null,
+      "kept": 10,
+      "rejected": 3,
+      "total_cost_usd": 0.00092866,
+      "cost_per_1000_kept_usd": 0.0929,
+      "unknown_usage_calls": 0,
+      "duration_ms": 3858.0,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1944,
+          "completion_tokens": 495,
+          "latency_ms": 1896.5,
+          "cost_usd": 0.0003924,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 1670,
+          "completion_tokens": 701,
+          "latency_ms": 1228.9,
+          "cost_usd": 0.00053626,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "volcanoes",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Volcano",
+          "url": "https://en.wikipedia.org/wiki/Volcano",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "openai/gpt-oss-20b",
+        "verifiers_used": [
+          "openai/gpt-oss-20b"
+        ],
+        "independent_verifier": true
+      },
+      "grounding_note": null,
+      "kept": 5,
+      "rejected": 7,
+      "total_cost_usd": 0.0011679499999999998,
+      "cost_per_1000_kept_usd": 0.2336,
+      "unknown_usage_calls": 0,
+      "duration_ms": 4834.4,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1939,
+          "completion_tokens": 533,
+          "latency_ms": 2126.9,
+          "cost_usd": 0.00040710000000000003,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 1621,
+          "completion_tokens": 1348,
+          "latency_ms": 1806.2,
+          "cost_usd": 0.0007608499999999999,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "the moon",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Moon",
+          "url": "https://en.wikipedia.org/wiki/Moon",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "openai/gpt-oss-20b",
+        "verifiers_used": [
+          "openai/gpt-oss-20b"
+        ],
+        "independent_verifier": true
+      },
+      "grounding_note": null,
+      "kept": 6,
+      "rejected": 4,
+      "total_cost_usd": 0.0008898200000000002,
+      "cost_per_1000_kept_usd": 0.1483,
+      "unknown_usage_calls": 0,
+      "duration_ms": 4103.2,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 2356,
+          "completion_tokens": 378,
+          "latency_ms": 1903.8,
+          "cost_usd": 0.0003868000000000001,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 1610,
+          "completion_tokens": 637,
+          "latency_ms": 1173.2,
+          "cost_usd": 0.0005030200000000001,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Mercury",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Mercury (planet)",
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "fiction": false,
+          "living_person": false
+        },
+        {
+          "title": "Mercury (element)",
+          "url": "https://en.wikipedia.org/wiki/Mercury_(element)",
+          "fiction": false,
+          "living_person": false
+        },
+        {
+          "title": "Mercury (mythology)",
+          "url": "https://en.wikipedia.org/wiki/Mercury_(mythology)",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "openai/gpt-oss-20b",
+        "verifiers_used": [
+          "openai/gpt-oss-20b"
+        ],
+        "independent_verifier": true
+      },
+      "grounding_note": null,
+      "kept": 10,
+      "rejected": 2,
+      "total_cost_usd": 0.00127453,
+      "cost_per_1000_kept_usd": 0.1275,
+      "unknown_usage_calls": 1,
+      "duration_ms": 9278.8,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 2332,
+          "completion_tokens": 491,
+          "latency_ms": 1960.7,
+          "cost_usd": 0.00042960000000000003,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1618.1,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 1817,
+          "completion_tokens": 1489,
+          "latency_ms": 2376.1,
+          "cost_usd": 0.00084493,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Godzilla",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Godzilla",
+          "url": "https://en.wikipedia.org/wiki/Godzilla",
+          "fiction": true,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "gemini-2.5-flash-lite",
+        "verifiers_used": [
+          "gemini-2.5-flash-lite"
+        ],
+        "independent_verifier": false
+      },
+      "grounding_note": null,
+      "kept": 8,
+      "rejected": 6,
+      "total_cost_usd": 0.0010830000000000002,
+      "cost_per_1000_kept_usd": 0.1354,
+      "unknown_usage_calls": 2,
+      "duration_ms": 7123.9,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 2144,
+          "completion_tokens": 562,
+          "latency_ms": 2018.4,
+          "cost_usd": 0.00043920000000000005,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1617.6,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 61.2,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1582,
+          "completion_tokens": 1214,
+          "latency_ms": 2687.2,
+          "cost_usd": 0.0006438,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Lionel Messi",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Lionel Messi",
+          "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+          "fiction": false,
+          "living_person": true
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "gemini-2.5-flash-lite",
+        "verifiers_used": [
+          "gemini-2.5-flash-lite"
+        ],
+        "independent_verifier": false
+      },
+      "grounding_note": null,
+      "kept": 10,
+      "rejected": 3,
+      "total_cost_usd": 0.0009584,
+      "cost_per_1000_kept_usd": 0.0958,
+      "unknown_usage_calls": 2,
+      "duration_ms": 7035.3,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 2155,
+          "completion_tokens": 594,
+          "latency_ms": 2164.8,
+          "cost_usd": 0.0004531,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1619.4,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 50.6,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1505,
+          "completion_tokens": 887,
+          "latency_ms": 2220.3,
+          "cost_usd": 0.0005053,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Tokyo",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Tokyo",
+          "url": "https://en.wikipedia.org/wiki/Tokyo",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "openai/gpt-oss-20b",
+        "verifiers_used": [
+          "openai/gpt-oss-20b"
+        ],
+        "independent_verifier": true
+      },
+      "grounding_note": null,
+      "kept": 9,
+      "rejected": 6,
+      "total_cost_usd": 0.00114746,
+      "cost_per_1000_kept_usd": 0.1275,
+      "unknown_usage_calls": 0,
+      "duration_ms": 4757.5,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 2414,
+          "completion_tokens": 578,
+          "latency_ms": 2184.8,
+          "cost_usd": 0.00047260000000000005,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 1850,
+          "completion_tokens": 1001,
+          "latency_ms": 1569.0,
+          "cost_usd": 0.00067486,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "wombat",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Wombat",
+          "url": "https://en.wikipedia.org/wiki/Wombat",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "gemini-2.5-flash-lite",
+        "verifiers_used": [
+          "gemini-2.5-flash-lite"
+        ],
+        "independent_verifier": false
+      },
+      "grounding_note": null,
+      "kept": 6,
+      "rejected": 1,
+      "total_cost_usd": 0.0007343,
+      "cost_per_1000_kept_usd": 0.1224,
+      "unknown_usage_calls": 3,
+      "duration_ms": 7746.8,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1697.2,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1958,
+          "completion_tokens": 282,
+          "latency_ms": 1632.9,
+          "cost_usd": 0.0003086,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1612.5,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 59.4,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1129,
+          "completion_tokens": 782,
+          "latency_ms": 1997.9,
+          "cost_usd": 0.00042570000000000005,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Ganesha",
+      "status": "ok",
+      "reason": null,
+      "senses": [
+        {
+          "title": "Ganesha",
+          "url": "https://en.wikipedia.org/wiki/Ganesha",
+          "fiction": false,
+          "living_person": false
+        }
+      ],
+      "models": {
+        "generator": "gemini-2.5-flash-lite",
+        "verifier": "gemini-2.5-flash-lite",
+        "verifiers_used": [
+          "gemini-2.5-flash-lite"
+        ],
+        "independent_verifier": false
+      },
+      "grounding_note": null,
+      "kept": 10,
+      "rejected": 5,
+      "total_cost_usd": 0.0012423,
+      "cost_per_1000_kept_usd": 0.1242,
+      "unknown_usage_calls": 3,
+      "duration_ms": 9612.5,
+      "calls": [
+        {
+          "stage": "generate",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1868,
+          "completion_tokens": 542,
+          "latency_ms": 1839.8,
+          "cost_usd": 0.0004036,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1613.3,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 61.1,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 1783.4,
+          "cost_usd": 0.0,
+          "ok": false,
+          "error": "HTTP 429",
+          "usage_known": false
+        },
+        {
+          "stage": "verify",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash-lite",
+          "prompt_tokens": 1787,
+          "completion_tokens": 1650,
+          "latency_ms": 3286.7,
+          "cost_usd": 0.0008387000000000001,
+          "ok": true,
+          "error": null,
+          "usage_known": true
+        }
+      ]
+    },
+    {
+      "topic": "Plumstead Marshes",
+      "status": "no_grounding",
+      "reason": "no Wikipedia article found",
+      "senses": [],
+      "models": {},
+      "grounding_note": "no Wikipedia article found",
+      "kept": 0,
+      "rejected": 0,
+      "total_cost_usd": 0,
+      "cost_per_1000_kept_usd": null,
+      "unknown_usage_calls": 0,
+      "duration_ms": 912.1,
+      "calls": []
+    }
+  ]
+}
